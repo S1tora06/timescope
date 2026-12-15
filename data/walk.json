@@ -1,0 +1,1677 @@
+{
+ "stops": [
+  {
+   "slug": "somoniylar",
+   "photos": [
+    {
+     "file": "somoniylar_1.jpg",
+     "caption": [
+      "Istirohat bog'idan ko'rinish",
+      "Вид из парка",
+      "View from the park"
+     ],
+     "author": "Maksimsokolov",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Samanid_Mausoleum_in_Bukhara_3.jpg"
+    },
+    {
+     "file": "somoniylar_2.jpg",
+     "caption": [
+      "Maqbaraga yaqinlashamiz",
+      "Подходим к мавзолею",
+      "Approaching the mausoleum"
+     ],
+     "author": "Hylgeriak / Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Samanid_mausoleum_bukhara.jpg"
+    },
+    {
+     "file": "somoniylar_3.jpg",
+     "caption": [
+      "To'rt tomoni bir xil bino",
+      "Здание с четырьмя одинаковыми фасадами",
+      "Four matching facades"
+     ],
+     "author": "Maksimsokolov",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Samanid_Mausoleum_in_Bukhara_2.jpg"
+    },
+    {
+     "file": "somoniylar_4.jpg",
+     "caption": [
+      "Pishiq g'isht naqshlari",
+      "Узоры из обожжённого кирпича",
+      "Patterns in baked brick"
+     ],
+     "author": "Maksimsokolov",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Samanid_Mausoleum_in_Bukhara_1.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 260,
+    "path": [
+     [39.777,64.40059],
+     [39.77693,64.40067],
+     [39.77705,64.40094],
+     [39.77729,64.4014],
+     [39.77729,64.40141],
+     [39.77732,64.40147],
+     [39.77733,64.40148],
+     [39.77772,64.40223],
+     [39.77785,64.40243],
+     [39.7782,64.40245],
+     [39.7782,64.40251],
+     [39.7782,64.40251],
+     [39.77829,64.40251],
+     [39.77829,64.40245],
+     [39.77833,64.40231]
+    ]
+   }
+  },
+  {
+   "slug": "chashmai_ayub",
+   "photos": [
+    {
+     "file": "chashmai_ayub_1.jpg",
+     "caption": [
+      "Maydondan ko'rinish",
+      "Вид с площади",
+      "View from the square"
+     ],
+     "author": "Hylgeriak / Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chashma-Ayub_Mausoleum.jpg"
+    },
+    {
+     "file": "chashmai_ayub_2.jpg",
+     "caption": [
+      "Bog' yo'lagi",
+      "Садовая дорожка",
+      "The garden path"
+     ],
+     "author": "Ymblanter",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_Chashma-Ayub_mausoleum.jpg"
+    },
+    {
+     "file": "chashmai_ayub_3.jpg",
+     "caption": [
+      "Kirish eshigi",
+      "Вход",
+      "The entrance"
+     ],
+     "author": "Umid1108",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chashma-Ayub_Mausoleum1.jpg"
+    },
+    {
+     "file": "chashmai_ayub_4.jpg",
+     "caption": [
+      "Konussimon gumbaz",
+      "Конический купол",
+      "The conical dome"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dome_of_Chashma-Ayub_Mausoleum.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 1000,
+    "path": [
+     [39.77833,64.40231],
+     [39.77829,64.40245],
+     [39.77829,64.40251],
+     [39.77828,64.40271],
+     [39.77819,64.40271],
+     [39.77819,64.40279],
+     [39.77818,64.40285],
+     [39.77816,64.4029],
+     [39.77817,64.40296],
+     [39.77817,64.40296],
+     [39.77782,64.40294],
+     [39.77782,64.40299],
+     [39.77776,64.40314],
+     [39.77769,64.40342],
+     [39.77755,64.40423],
+     [39.77712,64.40664],
+     [39.77701,64.40736],
+     [39.77709,64.40739],
+     [39.77722,64.40744],
+     [39.77732,64.40749],
+     [39.77736,64.40754],
+     [39.77739,64.40757],
+     [39.7774,64.40759],
+     [39.77741,64.40764],
+     [39.77742,64.40775],
+     [39.77741,64.40803],
+     [39.77739,64.40853],
+     [39.77742,64.4086],
+     [39.77749,64.40865],
+     [39.77764,64.40869],
+     [39.77783,64.40874],
+     [39.77799,64.40879],
+     [39.77796,64.40889],
+     [39.77793,64.40895],
+     [39.77793,64.40897],
+     [39.7779,64.40902],
+     [39.77777,64.40904],
+     [39.77774,64.4091],
+     [39.77775,64.4092],
+     [39.77779,64.40938],
+     [39.77779,64.4094],
+     [39.77783,64.40953],
+     [39.77787,64.40963],
+     [39.77792,64.4097],
+     [39.77803,64.40977],
+     [39.77811,64.40979],
+     [39.77816,64.4098],
+     [39.77815,64.40999],
+     [39.77809,64.41],
+     [39.77799,64.40999],
+     [39.77797,64.4103],
+     [39.77796,64.41062],
+     [39.77795,64.4107],
+     [39.77782,64.41066],
+     [39.77777,64.41065],
+     [39.77778,64.41073],
+     [39.77775,64.41079],
+     [39.77773,64.41109],
+     [39.77789,64.41109]
+    ]
+   }
+  },
+  {
+   "slug": "ark",
+   "photos": [
+    {
+     "file": "ark_1.jpg",
+     "caption": [
+      "Registon maydonidan qal'a",
+      "Крепость с площади Регистан",
+      "The fortress from Registan square"
+     ],
+     "author": "Ymblanter",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_Ark_walls_3.jpg"
+    },
+    {
+     "file": "ark_2.jpg",
+     "caption": [
+      "Qal'a ichidagi tor ko'cha",
+      "Узкая улочка внутри крепости",
+      "A narrow lane inside"
+     ],
+     "author": "Ymblanter",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_lane_in_the_Ark_3.jpg"
+    },
+    {
+     "file": "ark_3.jpg",
+     "caption": [
+      "Birinchi hovli",
+      "Первый двор",
+      "The first courtyard"
+     ],
+     "author": "Ymblanter",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_the_Ark_First_Courtyard_1.jpg"
+    },
+    {
+     "file": "ark_4.jpg",
+     "caption": [
+      "Yuqori maydon",
+      "Верхняя площадка",
+      "The upper terrace"
+     ],
+     "author": "Davide Mauro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ark_Fortress_in_Bukhara_02.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 910,
+    "path": [
+     [39.77789,64.41109],
+     [39.77773,64.41109],
+     [39.77775,64.41079],
+     [39.77778,64.41073],
+     [39.77777,64.41065],
+     [39.77782,64.41066],
+     [39.77795,64.4107],
+     [39.77796,64.41062],
+     [39.77797,64.4103],
+     [39.77799,64.40999],
+     [39.77809,64.41],
+     [39.77815,64.40999],
+     [39.77816,64.4098],
+     [39.77811,64.40979],
+     [39.77803,64.40977],
+     [39.77792,64.4097],
+     [39.77787,64.40963],
+     [39.77783,64.40953],
+     [39.77779,64.4094],
+     [39.77779,64.40938],
+     [39.77775,64.4092],
+     [39.77774,64.4091],
+     [39.77777,64.40904],
+     [39.7779,64.40902],
+     [39.7781,64.40917],
+     [39.77909,64.40992],
+     [39.77912,64.40994],
+     [39.77915,64.4099],
+     [39.77915,64.4099],
+     [39.77918,64.40983],
+     [39.77929,64.40992],
+     [39.77924,64.40995],
+     [39.77922,64.40996],
+     [39.779,64.41012],
+     [39.77887,64.41024],
+     [39.77882,64.41038],
+     [39.7788,64.41054],
+     [39.77879,64.41086],
+     [39.77878,64.41117],
+     [39.77873,64.41183],
+     [39.77868,64.41233],
+     [39.77864,64.41256],
+     [39.77861,64.41268],
+     [39.77859,64.41288],
+     [39.77853,64.41318],
+     [39.77857,64.41326],
+     [39.7786,64.41333],
+     [39.7788,64.41341],
+     [39.77887,64.41343],
+     [39.77885,64.4136],
+     [39.77884,64.41366],
+     [39.77889,64.41372],
+     [39.77892,64.41374],
+     [39.77896,64.41376],
+     [39.77904,64.41377],
+     [39.77904,64.41382],
+     [39.779,64.41397],
+     [39.779,64.414],
+     [39.77904,64.414],
+     [39.77904,64.41396],
+     [39.77907,64.41396],
+     [39.77919,64.41388]
+    ]
+   }
+  },
+  {
+   "slug": "zindon",
+   "photos": [
+    {
+     "file": "zindon_1.jpg",
+     "caption": [
+      "Zindon devorlari",
+      "Стены Зиндана",
+      "The walls of the Zindon"
+     ],
+     "author": "Umid1108",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Buxoro_zindoni1.jpg"
+    },
+    {
+     "file": "zindon_2.jpg",
+     "caption": [
+      "Kamera ichida: mahbuslar haykallari",
+      "Внутри камеры: фигуры узников",
+      "Inside a cell, with figures of prisoners"
+     ],
+     "author": "Adam Jones from Kelowna, BC, Canada",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Old_Jail_Cell_with_Dioramas_of_Prisoners_-_Zindon_(Jail)_-_Bukhara_-_Uzbekistan_(7508783056)_(2).jpg"
+    },
+    {
+     "file": "zindon_3.jpg",
+     "caption": [
+      "Zindon 1900-yillar boshida, tarixiy surat",
+      "Зиндан в начале 1900-х, историческое фото",
+      "The Zindon in the early 1900s, historical photo"
+     ],
+     "author": "Sergei Prokudin-Gorskii",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Prokudin-Gorskii-21.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 560,
+    "path": [
+     [39.77919,64.41388],
+     [39.77907,64.41396],
+     [39.77904,64.41396],
+     [39.77904,64.414],
+     [39.779,64.414],
+     [39.77898,64.41408],
+     [39.77893,64.41418],
+     [39.77869,64.41418],
+     [39.77859,64.41418],
+     [39.77853,64.41418],
+     [39.77841,64.41418],
+     [39.77827,64.41412],
+     [39.77818,64.4141],
+     [39.77813,64.41409],
+     [39.77809,64.41409],
+     [39.77787,64.41411],
+     [39.7777,64.41417],
+     [39.77763,64.4142],
+     [39.77769,64.41438],
+     [39.77778,64.4148],
+     [39.77754,64.41486],
+     [39.77719,64.41496],
+     [39.77701,64.41498],
+     [39.77692,64.41498],
+     [39.77689,64.41495],
+     [39.77687,64.41491],
+     [39.7767,64.41492],
+     [39.77641,64.41491],
+     [39.77641,64.4151],
+     [39.77629,64.41511],
+     [39.77606,64.41514],
+     [39.77598,64.41515],
+     [39.77597,64.41491],
+     [39.77594,64.41459],
+     [39.77593,64.41443],
+     [39.77583,64.41446],
+     [39.77575,64.41465]
+    ]
+   }
+  },
+  {
+   "slug": "poi_kalon",
+   "photos": [
+    {
+     "file": "poi_kalon_1.jpg",
+     "caption": [
+      "Minora va masjid",
+      "Минарет и мечеть",
+      "The minaret and the mosque"
+     ],
+     "author": "Hylgeriak / Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Po-i-Kalyan_mosque_with_Kalyan_minaret.jpg"
+    },
+    {
+     "file": "poi_kalon_2.jpg",
+     "caption": [
+      "Masjid peshtoqi",
+      "Портал мечети",
+      "The mosque portal"
+     ],
+     "author": "Ymblanter",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_Kalyan_Mosque_main_entrance.jpg"
+    },
+    {
+     "file": "poi_kalon_3.jpg",
+     "caption": [
+      "Ichki hovli",
+      "Внутренний двор",
+      "The inner courtyard"
+     ],
+     "author": "Adam Harangozó",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kalyan_Mosque_court.jpg"
+    },
+    {
+     "file": "poi_kalon_4.jpg",
+     "caption": [
+      "Chiqish zinasi, qarshida Mir Arab",
+      "Лестница к выходу, напротив Мири Араб",
+      "Stairs to the exit, facing Mir-i-Arab"
+     ],
+     "author": "Ymblanter",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_Kalyan_Mosque_main_entrance_staircase.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 120,
+    "path": [
+     [39.77575,64.41465],
+     [39.77583,64.41446],
+     [39.77593,64.41443],
+     [39.77594,64.41459],
+     [39.77597,64.41491],
+     [39.77598,64.41515],
+     [39.77601,64.41535],
+     [39.77604,64.4155]
+    ]
+   }
+  },
+  {
+   "slug": "mir_arab",
+   "photos": [
+    {
+     "file": "mir_arab_1.jpg",
+     "caption": [
+      "Madrasa maydondan",
+      "Медресе с площади",
+      "The madrasa from the square"
+     ],
+     "author": "Alaexis",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Mir-i_Arab.JPG"
+    },
+    {
+     "file": "mir_arab_2.jpg",
+     "caption": [
+      "Ikki moviy gumbaz",
+      "Два голубых купола",
+      "Two blue domes"
+     ],
+     "author": "elif ayse",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mir-i_Arab_madrasah.jpg"
+    },
+    {
+     "file": "mir_arab_3.jpg",
+     "caption": [
+      "Kirish eshigi",
+      "Вход",
+      "The entrance"
+     ],
+     "author": "Humoyun Mehridinov",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mir_Arab_madrasasi_7.jpg"
+    },
+    {
+     "file": "mir_arab_4.jpg",
+     "caption": [
+      "Koshin va xattotlik",
+      "Изразцы и каллиграфия",
+      "Tilework and calligraphy"
+     ],
+     "author": "Faqscl",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_Mir-i-Arab_madrasa_outside_entrance_detail.JPG"
+    }
+   ],
+   "leg": {
+    "distance_m": 820,
+    "path": [
+     [39.77604,64.4155],
+     [39.77601,64.41535],
+     [39.77598,64.41515],
+     [39.77606,64.41514],
+     [39.77629,64.41511],
+     [39.77641,64.4151],
+     [39.77642,64.41528],
+     [39.77643,64.41551],
+     [39.77643,64.41603],
+     [39.77644,64.4161],
+     [39.77645,64.41629],
+     [39.77633,64.4163],
+     [39.77612,64.41631],
+     [39.77611,64.4167],
+     [39.77591,64.41671],
+     [39.77564,64.41673],
+     [39.77535,64.41679],
+     [39.77502,64.41689],
+     [39.77494,64.41691],
+     [39.77476,64.41697],
+     [39.7747,64.41698],
+     [39.7746,64.41702],
+     [39.77427,64.41712],
+     [39.77422,64.4172],
+     [39.77395,64.4172],
+     [39.77386,64.41728],
+     [39.7738,64.4175],
+     [39.77375,64.41755],
+     [39.7737,64.41762],
+     [39.77364,64.41769],
+     [39.77366,64.41775],
+     [39.77366,64.4178],
+     [39.77364,64.41785],
+     [39.7734,64.41845],
+     [39.77339,64.41853],
+     [39.77339,64.41855],
+     [39.77338,64.41878],
+     [39.77338,64.41897],
+     [39.77331,64.41898],
+     [39.77329,64.41898],
+     [39.77327,64.41898],
+     [39.77314,64.419],
+     [39.77319,64.41928],
+     [39.77319,64.41938],
+     [39.7732,64.41948],
+     [39.77318,64.41991],
+     [39.77325,64.42],
+     [39.77329,64.42005],
+     [39.77332,64.42017],
+     [39.77316,64.42026]
+    ]
+   }
+  },
+  {
+   "slug": "lyabi_hovuz",
+   "photos": [
+    {
+     "file": "lyabi_hovuz_1.jpg",
+     "caption": [
+      "Nodir Devonbegi madrasasi",
+      "Медресе Нодира Диван-беги",
+      "Nadir Divan-Begi Madrasa"
+     ],
+     "author": "Mario J. Schwaiger",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nadir_Divan-Beghi_Madrassah.JPG"
+    },
+    {
+     "file": "lyabi_hovuz_2.jpg",
+     "caption": [
+      "Peshtoqqa yaqinlashamiz",
+      "Подходим к порталу",
+      "Approaching the portal"
+     ],
+     "author": "Viaggiamocela",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Madrasa_Nadir_Divan_Begi_3.jpg"
+    },
+    {
+     "file": "lyabi_hovuz_3.jpg",
+     "caption": [
+      "Semurg' qushlari va quyosh",
+      "Птицы Симург и солнце",
+      "Simurgh birds and the sun"
+     ],
+     "author": "RK",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Nadir_Divan-begi_Madrasa_Archway.jpg"
+    },
+    {
+     "file": "lyabi_hovuz_4.jpg",
+     "caption": [
+      "Madrasa hovlisi",
+      "Двор медресе",
+      "The madrasa courtyard"
+     ],
+     "author": "Davide Mauro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukhara_divan_begi_madrasa_03.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 890,
+    "path": [
+     [39.77316,64.42026],
+     [39.77332,64.42017],
+     [39.77329,64.42005],
+     [39.77325,64.42],
+     [39.77318,64.41991],
+     [39.77328,64.41991],
+     [39.77332,64.41993],
+     [39.7734,64.41994],
+     [39.77342,64.42044],
+     [39.77342,64.42053],
+     [39.7734,64.42056],
+     [39.77338,64.4206],
+     [39.77338,64.42065],
+     [39.77337,64.42092],
+     [39.77337,64.42097],
+     [39.77337,64.42119],
+     [39.77337,64.42137],
+     [39.77336,64.42182],
+     [39.77336,64.42192],
+     [39.77328,64.42229],
+     [39.77332,64.42231],
+     [39.77341,64.42235],
+     [39.77341,64.42239],
+     [39.77342,64.42243],
+     [39.77344,64.42251],
+     [39.77354,64.42302],
+     [39.77356,64.42317],
+     [39.77361,64.42352],
+     [39.77365,64.4238],
+     [39.77365,64.42391],
+     [39.77365,64.42405],
+     [39.77364,64.42425],
+     [39.77365,64.4245],
+     [39.77367,64.42474],
+     [39.7737,64.42494],
+     [39.77371,64.4252],
+     [39.7737,64.42562],
+     [39.7737,64.42572],
+     [39.77367,64.42664],
+     [39.77368,64.42695],
+     [39.77384,64.42692],
+     [39.77395,64.42683],
+     [39.77414,64.42665],
+     [39.77421,64.42659],
+     [39.77422,64.42659],
+     [39.77423,64.4266],
+     [39.77426,64.42666],
+     [39.77428,64.42675],
+     [39.7743,64.42677],
+     [39.77432,64.42677],
+     [39.77471,64.42679],
+     [39.77463,64.42733],
+     [39.77465,64.42733],
+     [39.77469,64.42734],
+     [39.77478,64.42739],
+     [39.77483,64.42738]
+    ]
+   }
+  },
+  {
+   "slug": "chor_minor",
+   "photos": [
+    {
+     "file": "chor_minor_1.jpg",
+     "caption": [
+      "Mahalla maydonchasi",
+      "Площадь в жилом квартале",
+      "The neighbourhood square"
+     ],
+     "author": "Pkkj",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chor_Minor-20250605-3116.jpg"
+    },
+    {
+     "file": "chor_minor_2.jpg",
+     "caption": [
+      "To'rt minora",
+      "Четыре минарета",
+      "Four minarets"
+     ],
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chor_Minor,_Bukhara.jpg"
+    },
+    {
+     "file": "chor_minor_3.jpg",
+     "caption": [
+      "Kirish eshigi",
+      "Вход",
+      "The entrance"
+     ],
+     "author": "BeshevI",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:48_Madrasah_Chor_Minor_127.jpg"
+    },
+    {
+     "file": "chor_minor_4.jpg",
+     "caption": [
+      "Minora uchidagi laylak uyasi",
+      "Гнездо аиста на минарете",
+      "A stork nest on a minaret"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Minaret_of_Chor_Minor_02.jpg"
+    }
+   ],
+   "leg": null
+  },
+  {
+   "slug": "gori_amir",
+   "photos": [
+    {
+     "file": "gori_amir_2.jpg",
+     "caption": [
+      "Kirish darvozasi ostidan qarash",
+      "Вид из-под входного портала",
+      "View through the entrance portal"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arches_in_Gur-e_Amir,_Samarkand_(Amir_Temur_maqbarasi,_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80).jpg"
+    },
+    {
+     "file": "gori_amir_1.jpg",
+     "caption": [
+      "Maqbaraning umumiy ko'rinishi",
+      "Общий вид мавзолея",
+      "The mausoleum as a whole"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Gur-e_Amir_01.jpg"
+    },
+    {
+     "file": "gori_amir_3.jpg",
+     "caption": [
+      "Gumbaz va koshinli peshtoq",
+      "Купол и изразцовый портал",
+      "The dome and the tiled portal"
+     ],
+     "author": "Adam Jones from Kelowna, BC, Canada",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Detail_of_Gur-e-Amir_Mausoleum_-_Samarkand_-_Uzbekistan_-_02_(7480325572).jpg"
+    },
+    {
+     "file": "gori_amir_4.jpg",
+     "caption": [
+      "Kechqurun, chiroqlar yonganda",
+      "Вечером, с подсветкой",
+      "In the evening, lit up"
+     ],
+     "author": "Arina Pan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 1160,
+    "path": [
+     [39.64846,66.96908],
+     [39.64862,66.96903],
+     [39.64881,66.96896],
+     [39.64884,66.96905],
+     [39.64916,66.96894],
+     [39.64919,66.96892],
+     [39.64929,66.96888],
+     [39.6493,66.96897],
+     [39.64933,66.96904],
+     [39.64939,66.96906],
+     [39.64952,66.96906],
+     [39.65012,66.96891],
+     [39.65041,66.96893],
+     [39.65042,66.96907],
+     [39.65048,66.96911],
+     [39.65128,66.96984],
+     [39.6513,66.96983],
+     [39.65133,66.96982],
+     [39.65136,66.96982],
+     [39.65138,66.96984],
+     [39.6514,66.96986],
+     [39.65141,66.96988],
+     [39.65142,66.96991],
+     [39.65191,66.97038],
+     [39.65207,66.97022],
+     [39.65221,66.97006],
+     [39.65223,66.9701],
+     [39.65227,66.97021],
+     [39.65231,66.97033],
+     [39.65242,66.97026],
+     [39.65252,66.97021],
+     [39.65255,66.9703],
+     [39.65276,66.9709],
+     [39.65285,66.97112],
+     [39.65286,66.97116],
+     [39.65304,66.97167],
+     [39.65329,66.97224],
+     [39.6533,66.97228],
+     [39.65334,66.97245],
+     [39.65338,66.97259],
+     [39.65352,66.97272],
+     [39.65354,66.97274],
+     [39.65369,66.97293],
+     [39.6537,66.97294],
+     [39.65375,66.973],
+     [39.65375,66.97309],
+     [39.65375,66.97321],
+     [39.65376,66.97325],
+     [39.65376,66.97342],
+     [39.65376,66.97378],
+     [39.65387,66.97378],
+     [39.65388,66.97381],
+     [39.65389,66.97384],
+     [39.65391,66.97386],
+     [39.65393,66.97388],
+     [39.65396,66.97388],
+     [39.65395,66.9743],
+     [39.65395,66.97448],
+     [39.65406,66.97446],
+     [39.65407,66.97453],
+     [39.65408,66.97459],
+     [39.6541,66.97467],
+     [39.65415,66.97503],
+     [39.65418,66.97525],
+     [39.65421,66.97546],
+     [39.65422,66.97552],
+     [39.65424,66.97562],
+     [39.65473,66.97549],
+     [39.65477,66.97575]
+    ]
+   }
+  },
+  {
+   "slug": "registon",
+   "photos": [
+    {
+     "file": "registon_1.jpg",
+     "caption": [
+      "Uch madrasa bir maydonda",
+      "Три медресе на одной площади",
+      "Three madrasas on one square"
+     ],
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Registan_01.jpg"
+    },
+    {
+     "file": "registon_2.jpg",
+     "caption": [
+      "Maydon yon tomondan",
+      "Площадь сбоку",
+      "The square from the side"
+     ],
+     "author": "Farsizabon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Registan-Samarkand.jpg"
+    },
+    {
+     "file": "registon_3.jpg",
+     "caption": [
+      "Qishda madrasa hovlisi",
+      "Двор медресе зимой",
+      "A madrasa courtyard in winter"
+     ],
+     "author": "Aleksandr Zykov from Russia",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Registan,_Samarkand_(8590116140).jpg"
+    },
+    {
+     "file": "registon_4.jpg",
+     "caption": [
+      "Tungi Registon",
+      "Регистан ночью",
+      "The Registan at night"
+     ],
+     "author": "Kraftabbas",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4._%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C-%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D0%BD.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 1200,
+    "path": [
+     [39.65477,66.97575],
+     [39.65473,66.97549],
+     [39.65452,66.97582],
+     [39.65432,66.97614],
+     [39.65432,66.97615],
+     [39.65432,66.97619],
+     [39.65435,66.97618],
+     [39.6545,66.97615],
+     [39.65451,66.97619],
+     [39.65458,66.97666],
+     [39.65464,66.97703],
+     [39.65467,66.97723],
+     [39.65483,66.97719],
+     [39.65504,66.97714],
+     [39.65526,66.97709],
+     [39.6553,66.97713],
+     [39.65536,66.97716],
+     [39.65541,66.97717],
+     [39.65543,66.97726],
+     [39.65575,66.9772],
+     [39.65576,66.97727],
+     [39.65579,66.97743],
+     [39.65588,66.97741],
+     [39.65593,66.97748],
+     [39.65595,66.9775],
+     [39.65616,66.97766],
+     [39.65622,66.97771],
+     [39.65658,66.97799],
+     [39.6567,66.97808],
+     [39.6568,66.97817],
+     [39.65687,66.97822],
+     [39.65704,66.97836],
+     [39.65711,66.97831],
+     [39.65723,66.97842],
+     [39.6574,66.97856],
+     [39.65747,66.97861],
+     [39.6577,66.97877],
+     [39.65797,66.97897],
+     [39.65896,66.97974],
+     [39.6594,66.98008],
+     [39.66023,66.98075],
+     [39.66054,66.98108],
+     [39.66079,66.9812],
+     [39.66082,66.98108],
+     [39.6608,66.98091],
+     [39.66074,66.9804],
+     [39.66047,66.98044],
+     [39.66042,66.97975],
+     [39.6606,66.9795]
+    ]
+   }
+  },
+  {
+   "slug": "bibixonim",
+   "photos": [
+    {
+     "file": "bibixonim_1.jpg",
+     "caption": [
+      "Koshin va g'isht naqshlari",
+      "Изразцы и узоры из кирпича",
+      "Tilework and brick patterns"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand_(%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC,_%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8).jpg"
+    },
+    {
+     "file": "bibixonim_2.jpg",
+     "caption": [
+      "Masjid hovlisi",
+      "Двор мечети",
+      "The mosque courtyard"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque_interior,_Samarkand_(%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC,_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8).jpg"
+    },
+    {
+     "file": "bibixonim_3.jpg",
+     "caption": [
+      "Baland ayvon va gumbaz",
+      "Высокий айван и купол",
+      "A tall iwan and dome"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Northern_iwan_of_Bibi-Khanym_Mosque_01.jpg"
+    },
+    {
+     "file": "bibixonim_4.jpg",
+     "caption": [
+      "Gumbazdagi yozuvlar",
+      "Надписи на куполе",
+      "Inscriptions on the dome"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Southern_dome_of_Bibi-Khanym_Mosque,_Samarkand,_Uzbekistan_(2025).jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 630,
+    "path": [
+     [39.6606,66.9795],
+     [39.66042,66.97975],
+     [39.66047,66.98044],
+     [39.66074,66.9804],
+     [39.6608,66.98091],
+     [39.66082,66.98108],
+     [39.66079,66.9812],
+     [39.66118,66.98131],
+     [39.66115,66.98145],
+     [39.6619,66.98168],
+     [39.66197,66.98171],
+     [39.66203,66.98175],
+     [39.66221,66.98193],
+     [39.66245,66.98216],
+     [39.66253,66.98224],
+     [39.66279,66.9825],
+     [39.66298,66.98276],
+     [39.66309,66.98289],
+     [39.6632,66.9828],
+     [39.66324,66.98275],
+     [39.66332,66.98273],
+     [39.66334,66.98286],
+     [39.66348,66.98284],
+     [39.66349,66.98293],
+     [39.66343,66.98295],
+     [39.66345,66.98303],
+     [39.66348,66.98302],
+     [39.66348,66.98306],
+     [39.6635,66.98314],
+     [39.66354,66.98338],
+     [39.66342,66.98332]
+    ]
+   }
+  },
+  {
+   "slug": "hazrati_xizr",
+   "photos": [
+    {
+     "file": "hazrati_xizr_1.jpg",
+     "caption": [
+      "Pastdan ko'rinish",
+      "Вид снизу",
+      "View from below"
+     ],
+     "author": "Arina Pan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%A5%D0%B0%D0%B7%D1%80%D0%B5%D1%82-%D0%A5%D1%8B%D0%B7%D1%80.jpg"
+    },
+    {
+     "file": "hazrati_xizr_2.jpg",
+     "caption": [
+      "Tepalikdagi masjid",
+      "Мечеть на холме",
+      "The mosque on its hill"
+     ],
+     "author": "Bobyrr",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mosque_Hazrat-Hyzr_(1).JPG"
+    },
+    {
+     "file": "hazrati_xizr_3.jpg",
+     "caption": [
+      "Yog'och ustunli ayvon",
+      "Айван с деревянными колоннами",
+      "The wooden-columned veranda"
+     ],
+     "author": "MiklyxoMaklai",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hazret-Khizr_Mosque_top.jpg"
+    },
+    {
+     "file": "hazrati_xizr_4.jpg",
+     "caption": [
+      "Ayvonning bo'yalgan shifti",
+      "Расписной потолок айвана",
+      "The painted veranda ceiling"
+     ],
+     "author": "MiklyxoMaklai",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hazret-Khizr_Mosque_ceiling.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 590,
+    "path": [
+     [39.66342,66.98332],
+     [39.66354,66.98338],
+     [39.6636,66.98336],
+     [39.66363,66.98353],
+     [39.66347,66.98357],
+     [39.66342,66.98354],
+     [39.66338,66.9835],
+     [39.66339,66.98357],
+     [39.66342,66.98366],
+     [39.66345,66.98371],
+     [39.66371,66.98423],
+     [39.66381,66.98445],
+     [39.6638,66.98486],
+     [39.66379,66.98504],
+     [39.6638,66.98529],
+     [39.66379,66.98555],
+     [39.66378,66.9858],
+     [39.66375,66.98609],
+     [39.66377,66.98615],
+     [39.6638,66.98622],
+     [39.66384,66.98633],
+     [39.66384,66.98643],
+     [39.66384,66.98656],
+     [39.66382,66.98669],
+     [39.6638,66.98676],
+     [39.66378,66.98684],
+     [39.66374,66.98693],
+     [39.66369,66.98701],
+     [39.6636,66.98718],
+     [39.66359,66.98727],
+     [39.6635,66.98739],
+     [39.66343,66.98751],
+     [39.66341,66.98765],
+     [39.66339,66.98781],
+     [39.66341,66.98794],
+     [39.66338,66.98799],
+     [39.66334,66.98811],
+     [39.66332,66.98813],
+     [39.66323,66.9881],
+     [39.66319,66.98808],
+     [39.66317,66.98807],
+     [39.66269,66.98789],
+     [39.6625,66.98779],
+     [39.66248,66.98781]
+    ]
+   }
+  },
+  {
+   "slug": "shohi_zinda",
+   "photos": [
+    {
+     "file": "shohi_zinda_1.jpg",
+     "caption": [
+      "Kirish peshtoqi",
+      "Входной портал",
+      "The entrance portal"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Shah-i-Zinda_01.jpg"
+    },
+    {
+     "file": "shohi_zinda_2.jpg",
+     "caption": [
+      "Moviy koshinli maqbaralar",
+      "Мавзолеи в голубых изразцах",
+      "Mausoleums in blue tiles"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Shah-i-Zinda_04.jpg"
+    },
+    {
+     "file": "shohi_zinda_3.jpg",
+     "caption": [
+      "Tuman Oqo majmuasi koshinlari",
+      "Изразцы комплекса Туман-ака",
+      "Tiles of the Tuman Oqo complex"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tuman_Oko_complex,_Samarkand_(%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%A2%D1%83%D0%BC%D0%B0%D0%BD_%D0%9E%D0%BA%D0%BE,_%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4,_2025).jpg"
+    },
+    {
+     "file": "shohi_zinda_4.jpg",
+     "caption": [
+      "Tuman Oqo majmuasi ichidagi shift",
+      "Потолок внутри комплекса Туман-ака",
+      "A ceiling inside the Tuman Oqo complex"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tuman_Oko_complex,_Shah-i-Zinda_(%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%A2%D1%83%D0%BC%D0%B0%D0%BD_%D0%9E%D0%BA%D0%BE,_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0,_Tuman_Oko_majmuasi).jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 2400,
+    "path": [
+     [39.66248,66.98781],
+     [39.6625,66.98779],
+     [39.66269,66.98789],
+     [39.66317,66.98807],
+     [39.66319,66.98808],
+     [39.66323,66.9881],
+     [39.66332,66.98813],
+     [39.66334,66.98811],
+     [39.66338,66.98799],
+     [39.66341,66.98794],
+     [39.66339,66.98781],
+     [39.66341,66.98765],
+     [39.66343,66.98751],
+     [39.6635,66.98739],
+     [39.66359,66.98727],
+     [39.66368,66.98739],
+     [39.6638,66.98748],
+     [39.66393,66.98754],
+     [39.6641,66.98761],
+     [39.6643,66.98775],
+     [39.66438,66.98786],
+     [39.66449,66.98805],
+     [39.66472,66.98826],
+     [39.66488,66.98845],
+     [39.66504,66.98871],
+     [39.66529,66.98911],
+     [39.66549,66.98901],
+     [39.6656,66.98895],
+     [39.66611,66.99023],
+     [39.6663,66.99065],
+     [39.66652,66.99104],
+     [39.6667,66.99134],
+     [39.6669,66.99162],
+     [39.66725,66.99208],
+     [39.66794,66.99298],
+     [39.66846,66.9936],
+     [39.6695,66.99489],
+     [39.66992,66.99538],
+     [39.67002,66.9955],
+     [39.67043,66.99599],
+     [39.67104,66.9967],
+     [39.67135,66.99706],
+     [39.67219,66.99794],
+     [39.67276,66.99857],
+     [39.67285,66.99867],
+     [39.67317,66.99899],
+     [39.67363,66.99948],
+     [39.67411,67.00003],
+     [39.6742,67.00017],
+     [39.67437,67.00036],
+     [39.67461,67.00062],
+     [39.67471,67.00074],
+     [39.6748,67.00091],
+     [39.67472,67.00098],
+     [39.67484,67.0012],
+     [39.67511,67.00189],
+     [39.67546,67.0032],
+     [39.67538,67.00325],
+     [39.67527,67.00334],
+     [39.67543,67.00395],
+     [39.67548,67.00418],
+     [39.67538,67.00443],
+     [39.67522,67.00482],
+     [39.67515,67.00498],
+     [39.67518,67.0052],
+     [39.6751,67.00539],
+     [39.67504,67.00545],
+     [39.67509,67.00558],
+     [39.67509,67.00559],
+     [39.67517,67.00555],
+     [39.67522,67.00553]
+    ]
+   }
+  },
+  {
+   "slug": "ulugbek_rasadxonasi",
+   "photos": [
+    {
+     "file": "ulugbek_rasadxonasi_1.jpg",
+     "caption": [
+      "Rasadxona tepaligi",
+      "Холм обсерватории",
+      "The observatory hill"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_02.jpg"
+    },
+    {
+     "file": "ulugbek_rasadxonasi_2.jpg",
+     "caption": [
+      "Yer osti yoyiga kirish",
+      "Вход к подземной дуге",
+      "Entrance to the underground arc"
+     ],
+     "author": "Blcksprt",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory.jpg"
+    },
+    {
+     "file": "ulugbek_rasadxonasi_3.jpg",
+     "caption": [
+      "Ulkan burchak o'lchagich yoyi",
+      "Дуга гигантского угломера",
+      "The arc of the giant instrument"
+     ],
+     "author": "Benjamin Goetzinger",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_inside.jpg"
+    },
+    {
+     "file": "ulugbek_rasadxonasi_4.jpg",
+     "caption": [
+      "Ulug'bek muzeyi",
+      "Музей Улугбека",
+      "The Ulugh Beg museum"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Museum_Ulugh_Beg_Observatory,_Samarkand_(Uzbekistan).jpg"
+    }
+   ],
+   "leg": null
+  },
+  {
+   "slug": "kohna_ark",
+   "photos": [
+    {
+     "file": "kohna_ark_1.jpg",
+     "caption": [
+      "Qal'a darvozasi",
+      "Ворота крепости",
+      "The fortress gate"
+     ],
+     "author": "Faqscl",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kunya_Ark_access_gate_2.JPG"
+    },
+    {
+     "file": "kohna_ark_2.jpg",
+     "caption": [
+      "Darvoza burjlari",
+      "Башни у ворот",
+      "The gate towers"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Konya_Ark_towers_(%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA,_Ko%CA%BBhna_ark),_Itchan_Kala,_Khiva.jpg"
+    },
+    {
+     "file": "kohna_ark_3.jpg",
+     "caption": [
+      "Yozgi masjid koshinlari",
+      "Изразцы летней мечети",
+      "Tiles of the summer mosque"
+     ],
+     "author": "Faqscl",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Konya_Ark_summer_mosque_detail_above_the_mihrab.JPG"
+    },
+    {
+     "file": "kohna_ark_4.jpg",
+     "caption": [
+      "Kuzatuv minorasi",
+      "Смотровая башня",
+      "The watchtower"
+     ],
+     "author": "Gregor Rom",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Konya_Ark_Wachturm.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 100,
+    "path": [
+     [41.37888,60.35822],
+     [41.3789,60.35832],
+     [41.37888,60.35838],
+     [41.37888,60.35839],
+     [41.37885,60.35847],
+     [41.37883,60.35851],
+     [41.3787,60.35844],
+     [41.37839,60.35815],
+     [41.37834,60.35798]
+    ]
+   }
+  },
+  {
+   "slug": "kalta_minor",
+   "photos": [
+    {
+     "file": "kalta_minor_1.jpg",
+     "caption": [
+      "Maydondan ko'rinish",
+      "Вид с площади",
+      "View from the square"
+     ],
+     "author": "The original uploader was Bosinus at German Wikipedia.",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Xiva_kalta_minor.jpg"
+    },
+    {
+     "file": "kalta_minor_2.jpg",
+     "caption": [
+      "Ichan qal'a ko'chasidan",
+      "С улицы Ичан-Калы",
+      "From a street in Itchan Kala"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kalta_Minor_01.jpg"
+    },
+    {
+     "file": "kalta_minor_3.jpg",
+     "caption": [
+      "Moviy koshin halqalari",
+      "Пояса бирюзовых изразцов",
+      "Bands of turquoise tiles"
+     ],
+     "author": "Hylgeriak / Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kalta_Minor_Khiva_2012.jpg"
+    },
+    {
+     "file": "kalta_minor_4.jpg",
+     "caption": [
+      "Kechqurun minora va madrasa",
+      "Минарет и медресе вечером",
+      "The minaret and madrasa at night"
+     ],
+     "author": "David Holt",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kalta_Minor_Khiva_May_2007_-_panoramio.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 260,
+    "path": [
+     [41.37834,60.35798],
+     [41.37839,60.35815],
+     [41.37837,60.35821],
+     [41.37827,60.35851],
+     [41.37821,60.35872],
+     [41.3779,60.35858],
+     [41.37784,60.35874],
+     [41.37778,60.35893],
+     [41.37771,60.35889],
+     [41.37753,60.35877],
+     [41.37751,60.35876],
+     [41.37738,60.3587],
+     [41.37733,60.35887],
+     [41.37727,60.35905],
+     [41.37721,60.35902],
+     [41.37715,60.35921],
+     [41.37698,60.35936]
+    ]
+   }
+  },
+  {
+   "slug": "pahlavon_mahmud",
+   "photos": [
+    {
+     "file": "pahlavon_mahmud_1.jpg",
+     "caption": [
+      "Xivadagi eng katta gumbaz",
+      "Самый большой купол Хивы",
+      "The largest dome in Khiva"
+     ],
+     "author": "Ramón",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Pakhlavan_Makhmood_-_02.jpg"
+    },
+    {
+     "file": "pahlavon_mahmud_2.jpg",
+     "caption": [
+      "Kirish peshtoqi",
+      "Входной портал",
+      "The entrance portal"
+     ],
+     "author": "Ramón",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Pakhlavan_Makhmood_-_07.jpg"
+    },
+    {
+     "file": "pahlavon_mahmud_3.jpg",
+     "caption": [
+      "Koshinli qabr",
+      "Гробница в изразцах",
+      "A tiled tomb"
+     ],
+     "author": "Ramón",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Pakhlavan_Makhmood_-_12_-_Tumba.jpg"
+    },
+    {
+     "file": "pahlavon_mahmud_4.jpg",
+     "caption": [
+      "Gumbaz ichkaridan",
+      "Купол изнутри",
+      "The dome from inside"
+     ],
+     "author": "Ramón",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Pakhlavan_Makhmood_-_16.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 200,
+    "path": [
+     [41.37698,60.35936],
+     [41.37715,60.35921],
+     [41.37721,60.35902],
+     [41.37707,60.35893],
+     [41.37688,60.35882],
+     [41.37683,60.35898],
+     [41.3768,60.35908],
+     [41.37676,60.3593],
+     [41.37672,60.35955],
+     [41.37665,60.35998],
+     [41.37658,60.36012]
+    ]
+   }
+  },
+  {
+   "slug": "islom_xoja",
+   "photos": [
+    {
+     "file": "islom_xoja_1.jpg",
+     "caption": [
+      "Minora va Pahlavon Mahmud gumbazi",
+      "Минарет и купол Пахлавана Махмуда",
+      "The minaret and Pahlavan Mahmud's dome"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Islam_Khodja_Madrasa_02.jpg"
+    },
+    {
+     "file": "islom_xoja_2.jpg",
+     "caption": [
+      "Minora yaqindan",
+      "Минарет вблизи",
+      "The minaret up close"
+     ],
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Islam_Hoja_Minaret,_Khiva_(Islomxo%CA%BBja_minorasi,_%D0%9C%D0%B8%D0%BD%D0%B0%D1%80%D0%B5%D1%82_%D0%98%D1%81%D0%BB%D0%B0%D0%BC_%D0%A5%D0%BE%D0%B4%D0%B6%D0%B0,_%D0%A5%D0%B8%D0%B2%D0%B0).jpg"
+    },
+    {
+     "file": "islom_xoja_3.jpg",
+     "caption": [
+      "Tepadagi ravoqlar",
+      "Арки наверху",
+      "The arches at the top"
+     ],
+     "author": "Jean-Pierre Dalbéra from Paris, France",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Le_minaret_Islam-Khodja_(Khiva,_Ouzb%C3%A9kistan)_(5597518312).jpg"
+    },
+    {
+     "file": "islom_xoja_4.jpg",
+     "caption": [
+      "Madrasa bezaklari",
+      "Декор медресе",
+      "Decoration of the madrasa"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Islam_Khodja_Madrasa_07.jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 150,
+    "path": [
+     [41.37658,60.36012],
+     [41.37665,60.35998],
+     [41.37673,60.36006],
+     [41.37676,60.36009],
+     [41.37693,60.36013],
+     [41.3771,60.36017],
+     [41.37723,60.3602],
+     [41.37726,60.36021],
+     [41.37757,60.36033],
+     [41.37751,60.35994]
+    ]
+   }
+  },
+  {
+   "slug": "juma_masjid",
+   "photos": [
+    {
+     "file": "juma_masjid_1.jpg",
+     "caption": [
+      "Masjid minorasi",
+      "Минарет мечети",
+      "The mosque minaret"
+     ],
+     "author": "Panpanchik",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Juma_masjid_minorasi_01.jpg"
+    },
+    {
+     "file": "juma_masjid_2.jpg",
+     "caption": [
+      "Ustunlar o'rmoni",
+      "Лес колонн",
+      "A forest of columns"
+     ],
+     "author": "Bgag",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Juma_Mosque_(Khiva)_01.jpg"
+    },
+    {
+     "file": "juma_masjid_3.jpg",
+     "caption": [
+      "Shiftdagi tuynuk ostida",
+      "Под проёмом в потолке",
+      "Beneath the roof opening"
+     ],
+     "author": "Adam Harangozó",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Djouma_mosque_with_tree.jpg"
+    },
+    {
+     "file": "juma_masjid_4.jpg",
+     "caption": [
+      "O'yma ustunlar",
+      "Резные колонны",
+      "Carved columns"
+     ],
+     "author": "Jean-Pierre Dalbéra from Paris, France",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:La_mosqu%C3%A9e_Juma_Masjid_(Khiva,_Ouzb%C3%A9kistan)_(5596924201).jpg"
+    }
+   ],
+   "leg": {
+    "distance_m": 290,
+    "path": [
+     [41.37751,60.35994],
+     [41.37757,60.36033],
+     [41.3775,60.36062],
+     [41.37748,60.36077],
+     [41.37759,60.36082],
+     [41.37747,60.36127],
+     [41.37745,60.36134],
+     [41.37743,60.36147],
+     [41.37742,60.36158],
+     [41.3776,60.36164],
+     [41.37779,60.36169],
+     [41.37782,60.3617],
+     [41.3779,60.36176],
+     [41.37829,60.362],
+     [41.3783,60.36198],
+     [41.37833,60.36189],
+     [41.37829,60.36187],
+     [41.3782,60.36162]
+    ]
+   }
+  },
+  {
+   "slug": "tosh_hovli",
+   "photos": [
+    {
+     "file": "tosh_hovli_1.jpg",
+     "caption": [
+      "Saroy hovlisi",
+      "Двор дворца",
+      "A palace courtyard"
+     ],
+     "author": "upyernoz from Haverford, USA",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tash_Hauli_Palace,_Khiva_(481385).jpg"
+    },
+    {
+     "file": "tosh_hovli_2.jpg",
+     "caption": [
+      "Moviy koshinli devor",
+      "Стена в синих изразцах",
+      "A wall of blue tiles"
+     ],
+     "author": "upyernoz from Haverford, USA",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tash_Hauli_Palace,_Khiva_(481376).jpg"
+    },
+    {
+     "file": "tosh_hovli_3.jpg",
+     "caption": [
+      "Ayvonning naqshli shifti",
+      "Расписной потолок айвана",
+      "The painted veranda ceiling"
+     ],
+     "author": "Fulvio Spada from Torino, Italy",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tash_Hauli_Palace,_Khiva_(4934513482).jpg"
+    },
+    {
+     "file": "tosh_hovli_4.jpg",
+     "caption": [
+      "Ustunning marmar poydevori",
+      "Мраморное основание колонны",
+      "The marble base of a column"
+     ],
+     "author": "Fulvio Spada from Torino, Italy",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tash_Hauli_Palace,_Khiva_(4933919569).jpg"
+    }
+   ],
+   "leg": null
+  }
+ ]
+}

@@ -1,4 +1,4 @@
--- TimeScope bazasi: 19 ta jadval (TZ 6-bo'lim).
+-- TimeScope bazasi: TZ 6-bo'limdagi 19 ta jadval va free_uses.
 -- payments, masterclasses, reviews, promotions keyingi bosqich uchun oldindan yaratiladi.
 -- Vaqtlar UTC'da 'YYYY-MM-DD HH:MM:SS' ko'rinishida: SQLite datetime('now') bilan to'g'ri solishtiriladi.
 
@@ -6,11 +6,12 @@ CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY,              -- Telegram ID
   username TEXT, full_name TEXT,
   lang TEXT NOT NULL DEFAULT 'uz',
+  city TEXT NOT NULL DEFAULT 'bukhara',   -- tanlangan shahar (data/cities.json)
   role TEXT NOT NULL DEFAULT 'tourist' CHECK (role IN ('tourist','artisan','business','admin')),
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS monuments (
-  id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE,
+  id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE, city TEXT NOT NULL DEFAULT 'bukhara',
   lat REAL NOT NULL, lon REAL NOT NULL, built_year INTEGER,
   is_free INTEGER NOT NULL DEFAULT 0, is_hidden INTEGER NOT NULL DEFAULT 0,
   vision_hint TEXT, image_url TEXT, video_file_id TEXT
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS monument_i18n (
 -- places/artisans/products: asosiy ustunlar o'zbekcha, i18n ustunida JSON tarjimalar
 CREATE TABLE IF NOT EXISTS places (
   id INTEGER PRIMARY KEY, type TEXT NOT NULL CHECK (type IN ('cafe','restaurant','hotel')),
+  city TEXT NOT NULL DEFAULT 'bukhara', photo_url TEXT,
   name TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL,
   address TEXT, phone TEXT, open_time TEXT, close_time TEXT,
   is_open INTEGER NOT NULL DEFAULT 1,  -- egasi qo'lda yopib qo'yishi uchun
@@ -32,6 +34,7 @@ CREATE TABLE IF NOT EXISTS places (
 );
 CREATE TABLE IF NOT EXISTS artisans (
   id INTEGER PRIMARY KEY, user_id INTEGER,   -- NULL bo'lsa buyurtma admin chatiga tushadi
+  city TEXT NOT NULL DEFAULT 'bukhara',
   name TEXT NOT NULL, craft TEXT, icon TEXT, lat REAL, lon REAL, address TEXT,
   photo_url TEXT, rating REAL, is_verified INTEGER NOT NULL DEFAULT 0,
   is_sample INTEGER NOT NULL DEFAULT 0, i18n TEXT
@@ -56,7 +59,7 @@ CREATE TABLE IF NOT EXISTS order_items (
   PRIMARY KEY (order_id, product_id)
 );
 CREATE TABLE IF NOT EXISTS routes (
-  id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE,
+  id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE, city TEXT NOT NULL DEFAULT 'bukhara',
   name_uz TEXT NOT NULL, name_ru TEXT NOT NULL, name_en TEXT NOT NULL,
   duration_min INTEGER, distance_m INTEGER, pass_required INTEGER NOT NULL DEFAULT 1
 );
@@ -108,6 +111,13 @@ CREATE TABLE IF NOT EXISTS place_stats (
   place_id INTEGER NOT NULL REFERENCES places(id), date TEXT NOT NULL,
   map_views INTEGER NOT NULL DEFAULT 0, card_opens INTEGER NOT NULL DEFAULT 0,
   route_clicks INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (place_id, date)
+);
+
+-- City Pass'siz bepul foydalanishlar hisobi
+CREATE TABLE IF NOT EXISTS free_uses (
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  feature TEXT NOT NULL CHECK (feature IN ('audio','video','more','route')),
+  used INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, feature)
 );
 
 CREATE INDEX IF NOT EXISTS ix_monuments_geo ON monuments(lat, lon);

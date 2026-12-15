@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TimeScope: Buxoro</title>
+  <title>TimeScope</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="styles.css">
@@ -17,11 +17,17 @@
   <section id="map-screen">
     <div id="map"></div>
     <div id="chips" class="chips" role="toolbar"></div>
-    <button id="locate" class="round-btn" type="button" aria-label="Mening joyim">◎</button>
+    <div id="city-menu" class="lang-menu city-menu" hidden></div>
+    <div id="gps" class="gps" role="status" hidden></div>
+    <button id="locate" class="round-btn" type="button" >◎</button>
+    <button id="lang-btn" class="round-btn lang-btn" type="button" aria-expanded="false"></button>
+    <div id="lang-menu" class="lang-menu" hidden></div>
+    <button id="walk-btn" class="walk-btn" type="button" data-act="walk"></button>
     <div id="sheet" class="sheet">
-      <button id="sheet-handle" class="sheet-handle" type="button" aria-label="Ro'yxatni kattalashtirish"></button>
+      <button id="sheet-handle" class="sheet-handle" type="button"></button>
       <div id="sheet-body" class="sheet-body"></div>
     </div>
+    <div id="walk" class="walk" hidden></div>
   </section>
 
   <main id="page" class="page" hidden></main>

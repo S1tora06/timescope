@@ -11,6 +11,11 @@ from bot import config
 ORDER_NEXT = {"new": "accepted", "accepted": "preparing", "preparing": "ready", "ready": "done"}
 
 
+# Keyin qo'shilgan ustunlar: eski bazada ular yo'q bo'lsa ochilishda qo'shiladi
+NEW_COLUMNS = [(table, "city", "TEXT NOT NULL DEFAULT 'bukhara'")
+               for table in ("users", "monuments", "places", "artisans", "routes")] + [("places", "photo_url", "TEXT")]
+
+
 class OrderError(ValueError):
     """Buyurtma ma'lumoti noto'g'ri. Matni API javobida xato kodi bo'ladi."""
 
@@ -34,6 +39,10 @@ class Repo:
         await conn.execute("PRAGMA journal_mode=WAL")
         await conn.execute("PRAGMA foreign_keys=ON")
         await conn.executescript((Path(__file__).parent / "schema.sql").read_text(encoding="utf-8"))
+        for table, column, kind in NEW_COLUMNS:
+            async with conn.execute(f"PRAGMA table_info({table})") as cur:
+                if column not in {r["name"] for r in await cur.fetchall()}:
+                    await conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
         await conn.commit()
         return cls(conn)
 
@@ -79,12 +88,15 @@ class Repo:
     async def set_lang(self, user_id: int, lang: str):
         await self.run("UPDATE users SET lang=? WHERE id=?", lang, user_id)
 
-    # --- Obidalar ---
+    async def set_city(self, user_id: int, city: str):
+        await self.run("UPDATE users SET city=? WHERE id=?", city, user_id)
+
+    # --- Obidalar (city=None: barcha shaharlar) ---
     _MON = """SELECT m.*, t.name, t.period, t.short_text, t.full_text
               FROM monuments m JOIN monument_i18n t ON t.monument_id=m.id AND t.lang=?"""
 
-    async def monuments(self, lang: str = "uz") -> list[dict]:
-        return await self.all(self._MON + " ORDER BY m.id", lang)
+    async def monuments(self, lang: str = "uz", city: str | None = None) -> list[dict]:
+        return await self.all(self._MON + " WHERE (?2 IS NULL OR m.city=?2) ORDER BY m.id", lang, city)
 
     async def monument(self, mid: int, lang: str = "uz") -> dict | None:
         return await self.one(self._MON + " WHERE m.id=?", lang, mid)
@@ -92,13 +104,11 @@ class Repo:
     async def set_audio_path(self, mid: int, lang: str, path: str):
         await self.run("UPDATE monument_i18n SET audio_path=? WHERE monument_id=? AND lang=?", path, mid, lang)
 
-    async def set_video_file_id(self, mid: int, file_id: str | None):
-        await self.run("UPDATE monuments SET video_file_id=? WHERE id=?", file_id, mid)
-
     # --- Kafe, restoran, mehmonxona ---
-    async def places(self, type_: str | None, lang: str) -> list[dict]:
+    async def places(self, type_: str | None, lang: str, city: str | None = None) -> list[dict]:
         rows = await self.all(
-            "SELECT * FROM places WHERE (?1 IS NULL OR type=?1) ORDER BY is_top DESC, rating DESC", type_)
+            """SELECT * FROM places WHERE (?1 IS NULL OR type=?1) AND (?2 IS NULL OR city=?2)
+               ORDER BY is_top DESC, rating DESC""", type_, city)
         return [_localize(r, lang) for r in rows]
 
     async def place(self, pid: int, lang: str) -> dict | None:
@@ -114,8 +124,9 @@ class Repo:
                 [(i,) for i in ids])
 
     # --- Hunarmandlar ---
-    async def artisans(self, lang: str) -> list[dict]:
-        return [_localize(r, lang) for r in await self.all("SELECT * FROM artisans ORDER BY rating DESC")]
+    async def artisans(self, lang: str, city: str | None = None) -> list[dict]:
+        return [_localize(r, lang) for r in await self.all(
+            "SELECT * FROM artisans WHERE (?1 IS NULL OR city=?1) ORDER BY rating DESC", city)]
 
     async def artisan(self, aid: int, lang: str = "uz") -> dict | None:
         row = await self.one("SELECT * FROM artisans WHERE id=?", aid)
@@ -184,12 +195,12 @@ class Repo:
             new, order_id, old) == 1
 
     # --- Marshrutlar ---
-    async def routes(self, lang: str) -> list[dict]:
+    async def routes(self, lang: str, city: str | None = None) -> list[dict]:
         assert lang in config.LANGS
         return await self.all(
-            f"""SELECT r.id, r.slug, r.name_{lang} AS name, r.duration_min, r.distance_m, r.pass_required,
+            f"""SELECT r.id, r.slug, r.city, r.name_{lang} AS name, r.duration_min, r.distance_m, r.pass_required,
                 (SELECT COUNT(*) FROM route_points p WHERE p.route_id=r.id) AS points_count
-                FROM routes r ORDER BY r.id""")
+                FROM routes r WHERE (?1 IS NULL OR r.city=?1) ORDER BY r.id""", city)
 
     async def route(self, rid: int, lang: str) -> dict | None:
         return next((r for r in await self.routes(lang) if r["id"] == rid), None)
@@ -231,25 +242,27 @@ class Repo:
 
     async def favorites(self, user_id: int, lang: str) -> list[dict]:
         return await self.all(
-            """SELECT f.target_type, f.target_id, COALESCE(t.name, p.name, a.name) AS name
+            """SELECT f.target_type, f.target_id, COALESCE(t.name, p.name, a.name) AS name,
+                      COALESCE(m.city, p.city, a.city) AS city
                FROM favorites f
+               LEFT JOIN monuments m ON f.target_type='monument' AND m.id=f.target_id
                LEFT JOIN monument_i18n t ON f.target_type='monument' AND t.monument_id=f.target_id AND t.lang=?
                LEFT JOIN places p ON f.target_type='place' AND p.id=f.target_id
                LEFT JOIN artisans a ON f.target_type='artisan' AND a.id=f.target_id
                WHERE f.user_id=?""", lang, user_id)
 
     # --- City Pass ---
-    async def active_pass(self, user_id: int, city: str = config.CITY) -> dict | None:
+    async def active_pass(self, user_id: int, city: str) -> dict | None:
         return await self.one(
             """SELECT * FROM passes WHERE user_id=? AND city=? AND status='active'
                AND expires_at > datetime('now') ORDER BY expires_at DESC LIMIT 1""", user_id, city)
 
-    async def plan(self, city: str = config.CITY) -> dict | None:
+    async def plan(self, city: str) -> dict | None:
         return await self.one("SELECT * FROM pass_plans WHERE city=? AND is_active=1 ORDER BY id LIMIT 1", city)
 
-    async def activate_pass(self, user_id: int) -> tuple[dict, bool]:
+    async def activate_pass(self, user_id: int, city: str) -> tuple[dict, bool]:
         """(pass, yangimi). Faol pass bo'lsa yangisi yaratilmaydi; tekshiruv va yozish bitta so'rovda."""
-        plan = await self.plan()
+        plan = await self.plan(city)
         async with self.tx() as c:
             await c.execute("""UPDATE passes SET status='expired'
                                WHERE user_id=? AND status='active' AND expires_at <= datetime('now')""", (user_id,))
@@ -260,7 +273,25 @@ class Repo:
                                      AND status='active' AND expires_at > datetime('now'))""",
                 (user_id, plan["id"], plan["city"], f"+{plan['days']} days"))
             created = cur.rowcount == 1
-        return await self.active_pass(user_id), created
+        return await self.active_pass(user_id, city), created
+
+    # --- Bepul foydalanishlar (City Pass'siz) ---
+    async def free_left(self, user_id: int) -> dict[str, int]:
+        used = {r["feature"]: r["used"] for r in await self.all("SELECT * FROM free_uses WHERE user_id=?", user_id)}
+        return {f: max(0, config.FREE_USES - used.get(f, 0)) for f in ("audio", "video", "more", "route")}
+
+    async def use_free(self, user_id: int, feature: str) -> int | None:
+        """Bitta bepul foydalanishni yechadi va qolganini qaytaradi. Tugagan bo'lsa None."""
+        changed = await self.run(
+            """INSERT INTO free_uses(user_id, feature, used) SELECT ?1, ?2, 1 WHERE ?3 > 0
+               ON CONFLICT(user_id, feature) DO UPDATE SET used=used+1 WHERE used < ?3""",
+            user_id, feature, config.FREE_USES)
+        return (await self.free_left(user_id))[feature] if changed == 1 else None
+
+    async def return_free(self, user_id: int, feature: str):
+        """Kontent yuborilmadi: foydalanish hisobdan chiqariladi."""
+        await self.run("UPDATE free_uses SET used=used-1 WHERE user_id=? AND feature=? AND used > 0",
+                       user_id, feature)
 
     # --- Statistika ---
     async def stats(self) -> dict:

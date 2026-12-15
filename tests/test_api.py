@@ -10,6 +10,7 @@ from aiohttp.test_utils import TestClient, TestServer
 
 from bot import config
 from bot.api import build_app
+from bot.services import local_link
 
 
 def init_data(user_id=1, token=None, age=0) -> str:
@@ -118,3 +119,67 @@ async def test_static(api):
     assert (await api.call("GET", "/healthz", headers={}))[0] == 200
     for secret in ("/media/audio/ark_uz.mp3", "/app/../.env", "/media/images/..%2f..%2fbot%2fconfig.py"):
         assert (await api.call("GET", secret, headers={}))[0] in (403, 404), secret
+
+
+async def test_walk(api):
+    _, stops = await api.call("GET", "/api/walk")
+    assert len(stops) == 8 and [s["leg"] is None for s in stops] == [False] * 7 + [True]
+    assert all((config.MEDIA_DIR / "walk" / p["url"].rsplit("/", 1)[1]).exists() and p["author"] and p["license"]
+               for s in stops for p in s["photos"])
+    assert "full_text" not in stops[0]
+    await api.call("PATCH", "/api/me", body={"lang": "en"})
+    assert (await api.call("GET", "/api/walk"))[1][2]["photos"][0]["caption"] == "The fortress from Registan square"
+
+
+async def test_place_names_follow_language(api):
+    names = []
+    for lang in config.LANGS:
+        await api.call("PATCH", "/api/me", body={"lang": lang})
+        names.append([x["name"] for path in ("places", "artisans") for x in (await api.call("GET", f"/api/{path}"))[1]])
+    assert all(len(set(three)) >= 2 for three in zip(*names))
+
+
+async def test_local_key(api, monkeypatch):
+    key = local_link.make(1)
+    assert (await api.call("GET", "/api/me", headers={"X-Local-Key": key}))[1]["id"] == 1
+    for bad in (key[:-1] + ("0" if key[-1] != "0" else "1"), "2" + key[1:], "axlat", "."):
+        assert (await api.call("GET", "/api/me", headers={"X-Local-Key": bad}))[0] == 401
+    monkeypatch.setattr(config, "PUBLIC_URL", "https://x.onrender.com")   # serverda bu yo'l yopiq
+    assert (await api.call("GET", "/api/me", headers={"X-Local-Key": key}))[0] == 401
+
+
+async def test_city_switch(api):
+    _, me = await api.call("GET", "/api/me")
+    assert me["city"] == "bukhara" and [(c["slug"], c["monuments"]) for c in me["cities"]] == [
+        ("bukhara", 8), ("samarkand", 6), ("khiva", 6)]
+    for city, first in (("samarkand", "registon"), ("khiva", "kalta_minor")):
+        assert (await api.call("PATCH", "/api/me", body={"city": city}))[1]["city"] == city
+        for path in ("monuments", "places", "artisans", "routes", "walk"):
+            items = (await api.call("GET", f"/api/{path}"))[1]
+            assert items and {i["city"] for i in items} == {city}, path
+        assert (await api.call("GET", "/api/monuments"))[1][0]["slug"] == first
+        assert (await api.call("GET", "/api/walk"))[1][-1]["leg"] is None
+    for wrong in ({"city": "tashkent"}, {"city": 5}, {}):
+        assert (await api.call("PATCH", "/api/me", body=wrong))[0] == 400
+
+
+async def test_pass_opens_only_its_city(api):
+    await api.call("PATCH", "/api/me", body={"city": "khiva"})
+    await api.call("POST", "/api/pass/activate")
+    assert not (await api.call("GET", "/api/monuments/16"))[1]["locked"]   # Ko'hna Ark, Xiva
+    assert (await api.call("GET", "/api/monuments/12"))[1]["locked"]       # Shohi Zinda, Samarqand
+    assert (await api.call("GET", "/api/routes/4"))[0] == 200 and (await api.call("GET", "/api/routes/3"))[0] == 403
+
+
+async def test_sample_photos(api):
+    """Har bir joy, hunarmand va mahsulot surati mavjud, muallifi ko'rsatilgan."""
+    for city in ("bukhara", "samarkand", "khiva"):
+        await api.call("PATCH", "/api/me", body={"city": city})
+        artisans = (await api.call("GET", "/api/artisans"))[1]
+        items = (await api.call("GET", "/api/places"))[1] + artisans
+        for a in artisans:
+            items += (await api.call("GET", f"/api/artisans/{a['id']}/products"))[1]
+        for x in items:
+            assert x["photo_url"], x["name"]
+            assert (await api.call("GET", x["photo_url"], headers={}))[0] == 200
+            assert x["photo_credit"]["author"] and x["photo_credit"]["license"] and x["photo_credit"]["source"]

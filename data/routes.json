@@ -10,5 +10,17 @@
    ["poi_kalon",["Ertalab maydon hali bo'sh bo'ladi.","Утром площадь ещё пуста.","In the morning the square is still empty."]],
    ["mir_arab",["Kirish panjarasidan hovliga nazar tashlang.","Загляните во двор через решётку у входа.","Peek into the courtyard through the entrance screen."]],
    ["lyabi_hovuz",["Tut daraxtlari ostida choy ichib dam oling.","Отдохните за чаем под тутовыми деревьями.","Rest over tea beneath the mulberry trees."]],
-   ["chor_minor",["Mahalla ko'chalari orasidagi yashirin marvarid.","Жемчужина, спрятанная среди жилых улочек.","A gem hidden among residential lanes."]]]}
+   ["chor_minor",["Mahalla ko'chalari orasidagi yashirin marvarid.","Жемчужина, спрятанная среди жилых улочек.","A gem hidden among residential lanes."]]]},
+ {"id":3,"slug":"olimlar_yoli","duration":110,"name":["Olimlar va ziyoratchilar yo'li","Путь учёных и паломников","The Scholars' and Pilgrims' Trail"],
+  "points":[
+   ["bibixonim",["Hovlidagi ulkan marmar lavhni ko'ring.","Посмотрите на огромную мраморную подставку во дворе.","See the giant marble stand in the courtyard."]],
+   ["hazrati_xizr",["Ayvondan Bibixonim gumbaziga qarang, shifti esa qo'lda bo'yalgan.","Взгляните с айвана на купол Биби-Ханым, а затем на расписной потолок.","Look across to the dome of Bibi-Khanym, then up at the painted ceiling."]],
+   ["shohi_zinda",["Ertalab boring: odam kam va moviy koshinlarga yorug'lik chiroyli tushadi.","Приходите утром: людей мало, и свет красиво ложится на изразцы.","Come in the morning, when it is quiet and the light is kind to the tiles."]],
+   ["ulugbek_rasadxonasi",["Yo'l uzunroq, xohlasangiz taksi oling. Yer ostidagi yoyni albatta ko'ring.","Дорога длиннее, можно взять такси. Обязательно посмотрите подземную дугу.","This leg is longer, so take a taxi if you like. Do see the underground arc."]]]},
+ {"id":4,"slug":"xiva_sirlari","duration":80,"name":["Ichan qal'a sirlari","Тайны Ичан-Калы","Secrets of Itchan Kala"],
+  "points":[
+   ["kohna_ark",["Quyosh botishidan oldin Oqshix bobo minorasiga chiqing.","Поднимитесь на башню Акших-бобо перед закатом.","Climb the Akshikh Bobo tower before sunset."]],
+   ["pahlavon_mahmud",["Ichkarida shoirning ruboiylari koshinlar orasiga yozilgan.","Внутри среди изразцов написаны рубаи поэта.","Inside, the poet's verses are written among the tiles."]],
+   ["juma_masjid",["Ustunlarni solishtiring: har birining naqshi boshqacha.","Сравните колонны: у каждой свой узор.","Compare the columns: each has its own pattern."]],
+   ["tosh_hovli",["Sharqiy tomondagi saroy: ko'p sayyoh bu yergacha kelmaydi.","Дворец в восточной части, до которого многие не доходят.","The palace on the east side that many visitors miss."]]]}
 ]

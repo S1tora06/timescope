@@ -1,6 +1,7 @@
 """Bot oqimlari: haqiqiy Dispatcher, lekin Telegram o'rniga soxta sessiya."""
 import io
 import itertools
+import time
 
 import pytest
 from aiogram import Bot
@@ -13,8 +14,8 @@ from PIL import Image
 from bot import config
 from bot.handlers import build_dispatcher
 from bot.i18n import t
-from bot.keyboards import LangCb, MonCb, OrderCb, PassCb, RouteCb
-from bot.services import tts, vision
+from bot.keyboards import CityCb, LangCb, MonCb, OrderCb, PassCb, RouteCb
+from bot.services import access, local_link, tts, video, vision
 from bot.services.orders import notify_artisan
 from bot.services.vision import VisionResult
 
@@ -65,7 +66,9 @@ class Client:
         self.session.calls.clear()
         who = {"id": user, "is_bot": False, "first_name": "<Ali>"}
         base = {"message_id": next(self._n), "date": 1, "chat": {"id": user, "type": "private"}}
-        if "cb" in payload:
+        if "edited" in payload:
+            body = {"edited_message": {**base, "from": who, "edit_date": 2, **payload["edited"]}}
+        elif "cb" in payload:
             body = {"callback_query": {"id": "1", "from": who, "chat_instance": "1", "data": payload["cb"].pack(),
                                        "message": {**base, "text": "x"}}}
         else:
@@ -91,7 +94,8 @@ def client(repo):
 def fake_vision(monkeypatch, result):
     seen = []
 
-    async def recognize(photo, candidates):
+    async def recognize(photos, candidates, city=None):
+        assert photos and all(isinstance(p, bytes) for p in photos)
         seen.append([c["slug"] for c in candidates])
         return result
     monkeypatch.setattr(vision, "recognize", recognize)
@@ -124,10 +128,33 @@ async def test_scan_with_location_and_vision(client, monkeypatch):
     assert (scan["monument_id"], scan["method"], scan["confidence"], scan["lat"]) == (1, "vision", 0.87, 39.77789)
 
 
+async def test_live_location(client, monkeypatch):
+    now = int(time.time())
+    fake_vision(monkeypatch, None)   # AI yo'q: natija faqat GPS'dan
+    await client.feed(60, date=now, location={**ARK, "live_period": 0x7FFFFFFF})
+    assert "GPS yoniq" in client.texts()
+    await client.feed(60, edited={"date": now, "location": {**LYABI, "live_period": 0x7FFFFFFF}})
+    assert client.names() == []                                   # yangilanish jim saqlanadi
+    for _ in range(2):                                            # skanerdan keyin ham o'chmaydi
+        await client.photo(60)
+        assert client.names()[-1] == "SendPhoto" and "Lyabi" in client.texts()
+    await client.feed(60, **cmd("/scan"))
+    assert "GPS yoniq" in client.texts()
+    assert not client.session.calls[0].reply_markup.keyboard[0][0].request_location
+    await client.feed(60, **cmd("/start"))
+    assert client.names() == ["SendMessage"]                      # yoniq bo'lsa qayta so'ralmaydi
+    await client.feed(60, edited={"date": now, "location": LYABI})  # foydalanuvchi o'chirdi
+    assert "o'chirildi" in client.texts()
+    await client.photo(60)
+    assert "SendPhoto" not in client.names()
+    await client.feed(60, **cmd("/start"))
+    assert client.names() == ["SendMessage", "SendMessage"]
+
+
 async def test_scan_low_confidence_then_manual(client, monkeypatch):
     seen = fake_vision(monkeypatch, VisionResult("chor_minor", 0.3, ["mir_arab"]))
-    await client.photo()   # lokatsiyasiz: barcha 8 obida bilan solishtiriladi
-    assert len(seen[0]) == 8
+    await client.photo()   # lokatsiyasiz: barcha shaharlardagi obidalar bilan solishtiriladi
+    assert len(seen[0]) == 20
     assert len(client.session.calls[-1].reply_markup.inline_keyboard) == 2
     await client.feed(cb=MonCb(action="pick", id=7))
     assert "SendPhoto" in client.names()
@@ -148,8 +175,93 @@ async def test_ten_scans_in_a_row(client, monkeypatch):
     assert (await client.repo.stats())["scans"] == 10
 
 
+async def test_five_free_uses(client, monkeypatch, tmp_path):
+    mp3 = tmp_path / "a.mp3"
+    mp3.write_bytes(b"x" * 2000)
+    results = [None] + [mp3] * 5   # birinchi marta ovoz xizmati ishlamadi: bu hisobga kirmaydi
+
+    async def audio(*_):
+        return results.pop(0)
+    monkeypatch.setattr(tts, "monument_audio", audio)
+    await client.feed(cb=MonCb(action="audio", id=8))
+    for left in (4, 3, 2, 1, 0):
+        await client.feed(cb=MonCb(action="audio", id=8))
+        assert client.names()[-1] == "SendVoice" and f"yana {left} marta" in client.texts()
+    await client.feed(cb=MonCb(action="audio", id=8))
+    assert "SendVoice" not in client.names() and "City Pass" in client.texts()
+    await client.feed(cb=MonCb(action="more", id=8))            # har funksiyaning hisobi alohida
+    assert "kanaxona" in client.texts() and "yana 4 marta" in client.texts()
+    monkeypatch.setattr(access, "video_path", lambda *_: None)
+    await client.feed(cb=MonCb(action="video", id=8))           # video yo'q: hisob kamaymaydi
+    assert (await client.repo.free_left(1)) == {"audio": 0, "video": 5, "more": 4, "route": 5}
+    await client.feed(cb=MonCb(action="open", id=8))
+    labels = [b.text[0] for row in client.session.calls[-1].reply_markup.inline_keyboard[:2] for b in row]
+    assert labels == ["🔒", "🎬", "📖"]
+    await client.feed(cb=MonCb(action="more", id=1))            # bepul obida hisobga kirmaydi
+    assert (await client.repo.free_left(1))["more"] == 4
+    await client.feed(cb=RouteCb(id=1))
+    assert "4. Zindon" in client.texts() and "yana 4 marta" in client.texts()
+
+
+async def test_free_uses_parallel(client):
+    import asyncio
+    got = await asyncio.gather(*(client.repo.use_free(1, "audio") for _ in range(12)))
+    assert sum(x is not None for x in got) == 5
+
+
+def make_video(seconds=10, size=(320, 180)) -> bytes:
+    import av
+    out = io.BytesIO()
+    with av.open(out, "w", format="mp4") as box:
+        stream = box.add_stream("mpeg4", rate=10)
+        stream.width, stream.height, stream.pix_fmt = *size, "yuv420p"
+        for n in range(seconds * 10):
+            image = Image.new("RGB", size, (n * 2 % 256, 120, 90))
+            box.mux(stream.encode(av.VideoFrame.from_image(image)))
+        box.mux(stream.encode())
+    return out.getvalue()
+
+
+def test_video_frames():
+    shots = [Image.open(io.BytesIO(f)) for f in video.frames(make_video())]
+    assert [s.size for s in shots] == [(320, 180)] * 3
+    reds = [s.getpixel((100, 100))[0] for s in shots]
+    assert reds == sorted(reds) and reds[-1] - reds[0] > 100    # kadrlar videoning turli joyidan
+
+
+async def test_scan_video(client, monkeypatch):
+    fake_vision(monkeypatch, VisionResult("ark", 0.9))
+    data = make_video()
+
+    async def stream(self, *_, **__):
+        yield data
+    clip = {"file_id": "v", "file_unique_id": "v", "width": 9, "height": 9, "duration": 10, "file_size": 1000}
+    await client.feed(video=clip)                               # soxta sessiya rasm qaytaradi: bitta kadr sifatida ochiladi
+    monkeypatch.setattr(FakeSession, "stream_content", stream)
+    await client.feed(video=clip)
+    assert client.names()[-1] == "SendPhoto"
+    await client.feed(video_note={"file_id": "v", "file_unique_id": "v", "length": 9, "duration": 10})
+    assert client.names()[-1] == "SendPhoto"
+    data = b"axlat"
+    await client.feed(video=clip)
+    assert "ochib bo'lmadi" in client.texts()
+    await client.feed(video={**clip, "duration": 90})
+    assert client.names() == ["SendMessage"] and "30 soniyagacha" in client.texts()
+
+
+async def test_local_links(client, monkeypatch):
+    monkeypatch.setattr(config, "WEBAPP_URL", "")
+    monkeypatch.setattr(config, "LOCAL_URL", "http://127.0.0.1:8080/app/")
+    for button in ("btn_map", "btn_walk", "btn_cabinet"):
+        await client.feed(text=t("uz", button))
+        link = client.session.calls[0].reply_markup.inline_keyboard[0][0].url
+        assert link.startswith("http://127.0.0.1:8080/app/?screen=")
+        assert local_link.check(link.split("key=")[1]) == 1
+
+
 async def test_locked_content_and_pass(client, monkeypatch, tmp_path):
-    for action in ("audio", "video", "more"):
+    monkeypatch.setattr(config, "FREE_USES", 0)
+    for action in ("audio", "more"):
         await client.feed(cb=MonCb(action=action, id=8))
         assert "City Pass" in client.texts()
     await client.feed(cb=RouteCb(id=1))
@@ -182,6 +294,8 @@ async def test_audio_and_fallback(client, monkeypatch, tmp_path):
 
 
 async def test_video_file_id_cached(client, monkeypatch, tmp_path):
+    from bot.handlers import scan
+    monkeypatch.setattr(scan, "_video_ids", {})
     monkeypatch.setattr(config, "MEDIA_DIR", tmp_path)
     await client.feed(cb=MonCb(action="video", id=1))
     assert client.session.calls[0].show_alert          # video hali yo'q
@@ -191,6 +305,10 @@ async def test_video_file_id_cached(client, monkeypatch, tmp_path):
     assert client.names()[-1] == "SendVideo"
     await client.feed(cb=MonCb(action="video", id=1))
     assert client.session.calls[-1].video == "VIDEO"   # ikkinchi marta qayta yuklanmaydi
+    (tmp_path / "video" / "ark_ru.mp4").write_bytes(b"x")
+    await client.repo.set_lang(1, "ru")
+    await client.feed(cb=MonCb(action="video", id=1))
+    assert client.session.calls[-1].video.filename == "ark_ru.mp4"   # tilga mos video
 
 
 async def test_order_messages(client):
@@ -248,3 +366,26 @@ def test_locales_have_same_keys():
         assert _TEXTS[lang].keys() == _TEXTS["uz"].keys()
         for key, text in _TEXTS["uz"].items():
             assert fields(text) == fields(_TEXTS[lang][key]), (lang, key)
+
+
+async def test_city_choice(client):
+    await client.feed(70, **cmd("/city"))
+    assert len(client.session.calls[0].reply_markup.inline_keyboard) == 3 and "Buxoro" in client.texts()
+    await client.feed(70, cb=CityCb(city="khiva"))
+    assert "Kalta Minor" in client.texts() and (await client.repo.user(70))["city"] == "khiva"
+    await client.feed(70, **cmd("/routes"))
+    assert "Xiva" in client.texts() and "Ichan qal" in client.texts() and "Zindon" not in client.texts()
+    await client.feed(70, **cmd("/pass"))
+    assert "City Pass: Xiva" in client.texts()
+    await client.feed(70, cb=PassCb(action="khiva"))
+    assert await client.repo.active_pass(70, "khiva") and not await client.repo.active_pass(70, "bukhara")
+    await client.feed(70, cb=CityCb(city="tashkent"))   # ro'yxatda yo'q
+    assert (await client.repo.user(70))["city"] == "khiva"
+
+
+async def test_city_follows_location_and_scan(client, monkeypatch):
+    await client.feed(71, location={"latitude": 39.6548, "longitude": 66.9757})
+    assert (await client.repo.user(71))["city"] == "samarkand" and "Registon" in client.texts()
+    fake_vision(monkeypatch, VisionResult("islom_xoja", 0.95))
+    await client.photo(71)   # boshqa shahar obidasi ham taniladi
+    assert "Islom Xo" in client.texts() and (await client.repo.user(71))["city"] == "khiva"

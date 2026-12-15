@@ -14,7 +14,7 @@ log = logging.getLogger(__name__)
 
 
 class UserMiddleware(BaseMiddleware):
-    """Foydalanuvchini bazaga yozadi va handlerlarga lang, is_new beradi."""
+    """Foydalanuvchini bazaga yozadi va handlerlarga lang, city, is_new beradi."""
 
     async def __call__(self, handler, event, data):
         tg = data.get("event_from_user")
@@ -23,7 +23,7 @@ class UserMiddleware(BaseMiddleware):
         repo = data["repo"]
         data["is_new"] = await repo.user(tg.id) is None
         user = await repo.upsert_user(tg.id, tg.username, tg.full_name)
-        data["lang"] = user["lang"]
+        data["lang"], data["city"] = user["lang"], user["city"]
         return await handler(event, data)
 
 
@@ -48,6 +48,7 @@ async def on_error(event: ErrorEvent, bot: Bot, repo):
 def build_dispatcher(repo) -> Dispatcher:
     dp = Dispatcher(repo=repo)
     dp.message.outer_middleware(UserMiddleware())
+    dp.edited_message.outer_middleware(UserMiddleware())  # jonli lokatsiya yangilanishlari
     dp.callback_query.outer_middleware(UserMiddleware())
     dp.errors.register(on_error)
     # start oxirida: unda "tushunarsiz xabar" uchun umumiy handler bor

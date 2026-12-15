@@ -2,19 +2,58 @@
 import { html } from "./api.js";
 
 const L = window.L;
-const BUKHARA = [39.7747, 64.4286]; // ma'lumot yuklanmasa ko'rinadigan markaz
+const UZBEKISTAN = [40.2, 63.9]; // ma'lumot kelguncha ko'rinadigan joy
 export const ICONS = { monument: "🕌", cafe: "☕", restaurant: "🍽", hotel: "🛏", artisan: "🏺" };
 
-let map, markers, routeLayer, me;
+const VECTOR_STYLE = "https://tiles.openfreemap.org/styles/liberty"; // OSM ma'lumoti, yozuvlari alohida qatlam
+
+let map, markers, routeLayer, me, raster, vector, walker, frame;
 
 export function initMap() {
-  map = L.map("map", { zoomControl: false, attributionControl: true }).setView(BUKHARA, 15);
+  map = L.map("map", { zoomControl: false, attributionControl: true }).setView(UZBEKISTAN, 6);
   map.attributionControl.setPrefix(false).setPosition("topright");
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  raster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
   markers = L.layerGroup().addTo(map);
   routeLayer = L.layerGroup().addTo(map);
+}
+
+// --- Xarita yozuvlari tilda ---
+// Oddiy OSM rasmlarida yozuv tarjima qilinmaydi. Shuning uchun vektor xarita ustiga yuklanadi;
+// u ochilmasa (WebGL yo'q, server javob bermadi) oddiy xarita qolaveradi.
+const label = (lang) => ["coalesce", ["get", `name:${lang}`], ...(lang === "ru" ? [] : [["get", "name:latin"]]), ["get", "name"]];
+const hasName = (layer) => JSON.stringify(layer.layout?.["text-field"] ?? "").includes("name");
+const script = (src) => new Promise((resolve, reject) => {
+  document.head.append(Object.assign(document.createElement("script"), { src, onload: resolve, onerror: reject }));
+});
+let wanted = "uz", loading = null;
+
+export function setLang(lang) {
+  wanted = lang;
+  if (vector) relabel();
+  else loading ??= loadVector().catch((e) => console.info("Vektor xarita ochilmadi:", e?.message || e));
+}
+function relabel() {
+  const gl = vector.getMaplibreMap();
+  for (const layer of gl.getStyle().layers) if (hasName(layer)) gl.setLayoutProperty(layer.id, "text-field", label(wanted));
+}
+async function loadVector() {
+  const response = await fetch(VECTOR_STYLE);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const style = await response.json();
+  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "vendor/maplibre-gl.css" }));
+  await script("vendor/maplibre-gl.js");
+  await script("vendor/leaflet-maplibre-gl.js");
+  for (const layer of style.layers) if (hasName(layer)) layer.layout["text-field"] = label(wanted);
+  const layer = L.maplibreGL({ style, attributionControl: false }).addTo(map);
+  layer.getMaplibreMap().once("load", () => {
+    vector = layer;
+    relabel();  // yuklanayotganda til almashgan bo'lishi mumkin
+    map.removeLayer(raster);
+    map.attributionControl.addAttribution('<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+    document.getElementById("map").dataset.labels = "translated";
+  });
 }
 
 function pin(className, label) {
@@ -65,6 +104,45 @@ export function setMe(position) {
     me = L.marker([position.lat, position.lon], { interactive: false, zIndexOffset: 1000,
       icon: L.divIcon({ className: "", html: '<span class="me"></span>', iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
   }
+}
+
+// --- Virtual sayr: odamcha ko'cha chizig'i bo'ylab yuradi ---
+export function walk(path, duration, done) {
+  endWalk();
+  markers.clearLayers();
+  routeLayer.clearLayers();
+  map.invalidateSize();
+  const points = path.map(([lat, lon]) => L.latLng(lat, lon));
+  L.polyline(points, { color: "#0f7f87", weight: 5, opacity: 0.35 }).addTo(routeLayer);
+  const trail = L.polyline([points[0]], { color: "#0f7f87", weight: 6 }).addTo(routeLayer);
+  for (const p of [points[0], points[points.length - 1]]) L.marker(p, { icon: pin("monument", ICONS.monument), interactive: false }).addTo(routeLayer);
+  walker = L.marker(points[0], { zIndexOffset: 2000, interactive: false,
+    icon: L.divIcon({ className: "", html: '<span class="walker">🚶</span>', iconSize: [44, 44], iconAnchor: [22, 38] }) }).addTo(map);
+  const panel = document.querySelector(".walk-panel")?.offsetHeight || 0;
+  map.fitBounds(L.latLngBounds(points), { paddingTopLeft: [40, 80], paddingBottomRight: [40, panel + 50], maxZoom: 18, animate: false });
+
+  const length = [0];
+  points.slice(1).forEach((p, i) => length.push(length[i] + points[i].distanceTo(p)));
+  const total = length[length.length - 1];
+  let began = null;
+  const step = (time) => {
+    began ??= time;
+    const at = total * Math.min(1, duration ? (time - began) / duration : 1);
+    let i = 1;
+    while (i < length.length - 1 && length[i] < at) i++;
+    const part = (at - length[i - 1]) / (length[i] - length[i - 1] || 1), a = points[i - 1], b = points[i];
+    const here = L.latLng(a.lat + (b.lat - a.lat) * part, a.lng + (b.lng - a.lng) * part);
+    walker.setLatLng(here);
+    trail.setLatLngs([...points.slice(0, i), here]);
+    if (at < total) frame = requestAnimationFrame(step);
+    else done();
+  };
+  frame = requestAnimationFrame(step);
+}
+export function endWalk() {
+  cancelAnimationFrame(frame);
+  walker?.remove();
+  walker = null;
 }
 
 export const refresh = () => map.invalidateSize();

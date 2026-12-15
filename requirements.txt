@@ -5,3 +5,4 @@ edge-tts>=7.0
 gTTS>=2.5,<3
 Pillow>=10.4
 anthropic>=1.0,<2
+av>=14

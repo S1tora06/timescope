@@ -1,0 +1,11 @@
+[
+ {"slug": "bukhara", "icon": "🕌", "lat": 39.7755, "lon": 64.4170,
+  "name": {"uz": "Buxoro", "ru": "Бухара", "en": "Bukhara"},
+  "in": {"uz": "Buxoroda", "ru": "В Бухаре", "en": "In Bukhara"}},
+ {"slug": "samarkand", "icon": "🌟", "lat": 39.6600, "lon": 66.9800,
+  "name": {"uz": "Samarqand", "ru": "Самарканд", "en": "Samarkand"},
+  "in": {"uz": "Samarqandda", "ru": "В Самарканде", "en": "In Samarkand"}},
+ {"slug": "khiva", "icon": "🏜", "lat": 41.3778, "lon": 60.3595,
+  "name": {"uz": "Xiva", "ru": "Хива", "en": "Khiva"},
+  "in": {"uz": "Xivada", "ru": "В Хиве", "en": "In Khiva"}}
+]

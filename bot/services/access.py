@@ -32,9 +32,10 @@ def can_open(monument: dict, city_pass: dict | None) -> bool:
     return bool(monument["is_free"] or city_pass)
 
 
-def video_path(slug: str) -> Path | None:
-    path = config.MEDIA_DIR / "video" / f"{slug}.mp4"
-    return path if path.exists() else None
+def video_path(slug: str, lang: str) -> Path | None:
+    """Shu tildagi video, bo'lmasa hamma til uchun umumiy {slug}.mp4."""
+    folder = config.MEDIA_DIR / "video"
+    return next((p for p in (folder / f"{slug}_{lang}.mp4", folder / f"{slug}.mp4") if p.exists()), None)
 
 
 def open_now(place: dict, now: datetime | None = None) -> bool:

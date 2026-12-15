@@ -8,6 +8,7 @@ from aiohttp import web
 
 from bot import config
 from bot.api.views import routes
+from bot.services import local_link
 
 log = logging.getLogger(__name__)
 warnings.filterwarnings("ignore", category=web.NotAppKeyWarning)  # oddiy kalitlar shu loyiha uchun yetarli
@@ -38,6 +39,10 @@ async def _authenticate(request: web.Request) -> dict | None:
             return None
         name = " ".join(filter(None, [data.user.first_name, data.user.last_name]))
         return await repo.upsert_user(data.user.id, data.user.username, name)
+    if not init_data and (key := request.headers.get("X-Local-Key")):  # botdagi lokal havola
+        user_id = local_link.check(key)
+        if user_id and (user := await repo.user(user_id)):
+            return user
     if config.DEV_USER_ID and not init_data:  # faqat lokal sinov, config.py ga qarang
         return await repo.user(config.DEV_USER_ID) or await repo.upsert_user(config.DEV_USER_ID, None, "Dev")
     return None
@@ -89,6 +94,8 @@ def build_app(repo, bot=None) -> web.Application:
     app.router.add_get("/app", _to_app)
     app.router.add_get("/app/", _index)
     app.router.add_static("/app/", config.WEBAPP_DIR)
-    # Faqat rasmlar ochiq. Audio va video City Pass tekshiruvi bilan /api/ orqali beriladi
+    # Faqat rasmlar (obida, sayr, kafe va mahsulotlar) ochiq. Audio va video City Pass tekshiruvi bilan /api/ orqali beriladi
     app.router.add_static("/media/images/", config.MEDIA_DIR / "images")
+    app.router.add_static("/media/walk/", config.MEDIA_DIR / "walk")
+    app.router.add_static("/media/photos/", config.MEDIA_DIR / "photos")
     return app

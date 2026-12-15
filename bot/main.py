@@ -37,7 +37,7 @@ def setup_logging():
 
 async def setup_bot(bot: Bot):
     """Buyruqlar ro'yxati va Mini App tugmasi. Xato bo'lsa ham bot ishlayveradi."""
-    names = ("start", "scan", "map", "routes", "pass", "orders", "lang", "help")
+    names = ("start", "scan", "map", "walk", "routes", "city", "pass", "orders", "lang", "help")
     try:
         for lang in config.LANGS:
             commands = [BotCommand(command=n, description=t(lang, f"cmd_{n}")) for n in names]
@@ -51,11 +51,12 @@ async def setup_bot(bot: Bot):
 
 async def prepare_audio(repo: Repo):
     """Barcha audiogidlarni oldindan yaratadi, foydalanuvchi 10-30 soniya kutmasin."""
-    ready = 0
+    ready = total = 0
     for lang in config.LANGS:
         for m in await repo.monuments(lang):
+            total += 1
             ready += await tts.monument_audio(repo, m, lang) is not None
-    log.info("Audiogidlar tayyor: %s/24", ready)
+    log.info("Audiogidlar tayyor: %s/%s", ready, total)
 
 
 async def main():
@@ -79,7 +80,8 @@ async def main():
 
     runner = web.AppRunner(app)
     await runner.setup()
-    await web.TCPSite(runner, "0.0.0.0", config.PORT).start()
+    # Lokalda faqat shu kompyuterga ochiq: DEV rejimi tarmoqdagi boshqalarga ko'rinmasin
+    await web.TCPSite(runner, "0.0.0.0" if config.PUBLIC_URL else "127.0.0.1", config.PORT).start()
     log.info("API: http://localhost:%s  Mini App: http://localhost:%s/app/", config.PORT, config.PORT)
 
     audio_task = asyncio.create_task(prepare_audio(repo))

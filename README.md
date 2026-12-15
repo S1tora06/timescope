@@ -1,6 +1,6 @@
 # TimeScope
 
-Buxoro bo'ylab cho'ntakdagi gid: sayyoh obidani rasmga oladi, Telegram bot uni taniydi va tarixini o'zbek, rus yoki ingliz tilida matn, ovoz yoki video shaklida beradi. Mini App'da xarita, yashirin marshrutlar, hunarmandlar katalogi, City Pass va kabinet bor.
+Buxoro, Samarqand va Xiva bo'ylab cho'ntakdagi gid: sayyoh obidani rasmga oladi, Telegram bot uni taniydi va tarixini o'zbek, rus yoki ingliz tilida matn, ovoz yoki video shaklida beradi. Mini App'da xarita, yashirin marshrutlar, hunarmandlar katalogi, City Pass va kabinet bor.
 
 | Xarita | Obida | Marshrut | Kabinet |
 |---|---|---|---|
@@ -8,12 +8,16 @@ Buxoro bo'ylab cho'ntakdagi gid: sayyoh obidani rasmga oladi, Telegram bot uni t
 
 ## MVP imkoniyatlari
 
-- **Skanerlash:** GPS bo'yicha 300 m ichidagi obidalar topiladi, AI vision rasmni tasdiqlaydi. Ishonch 0,6 dan past bo'lsa, bot 2–3 nomzodni tugma qilib chiqaradi. AI ishlamasa GPS va qo'lda tanlash qoladi.
-- **Kontent:** 8 obida, 3 tilda matn va audiogid. Ark, Poi Kalon, Lyabi Hovuz va Somoniylar bepul, qolganlari City Pass bilan.
-- **City Pass:** to'lovsiz demo, 7 kun.
+- **GPS:** bir marta yoqiladi. Botda Telegram'ning jonli lokatsiyasi, saytda brauzer ruxsati orqali joy o'zi yangilanib turadi.
+- **Skanerlash:** GPS bo'yicha 300 m ichidagi obidalar topiladi, AI vision rasmni yoki 30 soniyagacha videoni tasdiqlaydi (videodan 3 ta kadr olinadi). Asosiy model band bo'lsa, zaxirasi parallel so'raladi. Ishonch 0,6 dan past bo'lsa, bot 2–3 nomzodni tugma qilib chiqaradi. AI ishlamasa GPS va qo'lda tanlash qoladi.
+- **Shaharlar:** Buxoro (8 obida), Samarqand (6), Xiva (6). Shahar botdagi "🏙 Shahar" tugmasi yoki xaritadagi menyudan tanlanadi, GPS va skanerlangan obida bo'yicha o'zi ham almashadi. Bot va saytda tanlov umumiy.
+- **Kontent:** 20 obidaning har birida 3 tilda matn, audiogid va video. Buxoroda 4, Samarqand va Xivada 3 tadan obida bepul, qolganlari City Pass bilan.
+- **City Pass:** har shaharga alohida, to'lovsiz demo, 7 kun. Botda passsiz ham audio, video, to'liq matn va marshrutning har biri 5 martadan bepul (`bot/config.py`, `FREE_USES`).
+- **Virtual sayr:** 20 obida bo'ylab 79 ta surat, obidalar orasida haqiqiy ko'chalar bo'ylab yurish.
+- **Til:** botda yoki xaritadagi tugmada almashtirilsa, joylar va ko'cha nomlari ham almashadi. OpenStreetMap'da tarjimasi yo'q ko'cha asl nomida qoladi.
 - **Buyurtma:** hunarmandga xabar boradi, u holatni tugma bilan o'zgartiradi, sayyoh har safar xabar oladi.
 
-Kafe, mehmonxona va hunarmandlar **namunaviy** (o'ylab topilgan), ilovada ham "namuna" deb ko'rsatiladi.
+Kafe, mehmonxona va hunarmandlar **namunaviy** (o'ylab topilgan), ilovada ham "namuna" deb ko'rsatiladi. Ularning suratlari ham misol uchun: Wikimedia Commons'dan olingan, boshqa joy yoki buyumniki.
 
 ## Lokal ishga tushirish
 
@@ -47,7 +51,7 @@ Ishga tushirishdan oldin `.env` faylini to'ldiring:
 
 Baza (`timescope.db`) va namunaviy ma'lumotlar o'zi yaratiladi.
 
-**Mini App'ni brauzerda ko'rish.** Telegram Mini App uchun HTTPS talab qiladi, shuning uchun lokalda "Xarita" tugmasi ishlamaydi. Ekranlarni ko'rish uchun `.env` ga `DEV_USER_ID=1` yozing va <http://localhost:8080/app/> ni oching. Bu rejim `PUBLIC_URL` bor serverda o'chiq.
+**Mini App'ni brauzerda ko'rish.** Telegram ichida ochish uchun HTTPS kerak. Lokalda esa botdagi "Xarita", "Virtual sayr" va "Kabinetim" tugmalari saytni shu kompyuter brauzerida, sizning akkauntingiz bilan ochadi (`http://127.0.0.1:8080/app/`). Havola telefonda ochilmaydi va 7 kun amal qiladi, uni boshqalarga bermang. Botsiz ko'rish uchun `.env` ga `DEV_USER_ID=1` yozing. Serverda bu ikki yo'l ham o'chiq.
 
 ## Render'ga deploy
 
@@ -77,7 +81,10 @@ Bitta token bilan bir vaqtda faqat bitta nusxa ishlaydi. Botni lokalda yoqsangiz
 
 - **Matn, joy, hunarmand, marshrut:** `data/*.json`. Keyingi ishga tushishda bazaga yoziladi.
 - **Audiogid:** `media/audio/{obida}_{til}.mp3`. To'liq matnni o'zgartirsangiz, shu obidaning eski MP3 fayllarini o'chiring, ular qayta yaratiladi. gTTS o'zbekchani qo'llamaydi, shuning uchun o'zbekcha ovoz faqat edge-tts'da bor.
-- **Video:** `media/video/ark.mp4` kabi nom bilan qo'ying va qayta ishga tushiring. Nomlar: `ark`, `poi_kalon`, `mir_arab`, `lyabi_hovuz`, `somoniylar`, `chashmai_ayub`, `chor_minor`, `zindon`. Telegram 50 MB gacha qabul qiladi. Fayl yo'q bo'lsa "tez orada" yozuvi chiqadi.
+- **Video:** `media/video/{obida}_{til}.mp4`, sayr suratlari va audiogid ovozidan yasalgan. Qayta yasash: `python tools/make_videos.py ark`. O'zingiz olgan videoni shu nom bilan yoki hamma til uchun `ark.mp4` deb qo'ying (50 MB gacha) va botni qayta ishga tushiring. Obida nomlari `data/monuments.json` dagi `slug` maydonida. Suratlar CC BY-SA bo'lgani uchun bu videolar ham CC BY-SA 4.0 shartlarida tarqatiladi.
+- **Virtual sayr:** suratlar `media/walk/` da, tartibi, izohlari, mualliflari va yo'l chizig'i `data/walk.json` da.
+- **Kafe va mahsulot suratlari:** `media/photos/{nom}.jpg`, nomi `places.json` yoki `artisans.json` dagi `photo` maydonida, muallifi `data/photos.json` da.
+- **Yangi shahar:** `data/cities.json` ga qo'shing, so'ng shu shahar uchun obida (`city` maydoni bilan), joy, hunarmand, marshrut va sayr ma'lumotlarini kiriting. Muqova surati: `media/images/{obida}.jpg`. Videolar: `python tools/make_videos.py`.
 - **City Pass narxi:** bazadagi `pass_plans` jadvali.
 
 ## Testlar
@@ -100,11 +107,11 @@ tests/     pytest
 TZ.md      texnik topshiriq
 ```
 
-TZ'dagi 14 endpointga uchta qo'shildi: `/api/monuments/{id}/audio`, `/api/monuments/{id}/video` (yopiq fayl faqat City Pass bilan berilsin uchun) va `/api/places/{id}/route-click` (statistika).
+TZ'dagi 14 endpointga to'rtta qo'shildi: `/api/walk` (virtual sayr), `/api/monuments/{id}/audio`, `/api/monuments/{id}/video` (yopiq fayl faqat City Pass bilan berilsin uchun) va `/api/places/{id}/route-click` (statistika).
 
 ## Maxfiylik
 
-Rasmlar serverda saqlanmaydi: xotirada kichraytirilib AI xizmatiga yuboriladi. Lokatsiya faqat skanerlash yozuvida turadi.
+Rasm va videolar serverda saqlanmaydi: xotirada kichraytirilib AI xizmatiga yuboriladi. Jonli lokatsiya faqat xotirada turadi, bazaga faqat skanerlash paytidagi joy yoziladi.
 
 ## Rasm mualliflari
 
@@ -120,5 +127,21 @@ Wikimedia Commons, o'lchami kichraytirilgan:
 | Chashmai Ayub | Hylgeriak | CC BY-SA 3.0 |
 | Chor Minor | Petar Milošević | CC BY-SA 4.0 |
 | Zindon | David Stanley | CC BY 2.0 |
+| Go'ri Amir | Bgag | CC0 |
+| Registon | Bernard Gagnon | CC0 |
+| Bibixonim | Petar Milošević | CC BY-SA 4.0 |
+| Hazrati Xizr | Bobyrr | CC BY-SA 4.0 |
+| Shohi Zinda | Bgag | CC0 |
+| Ulug'bek rasadxonasi | Blcksprt | CC BY-SA 4.0 |
+| Ko'hna Ark | Petar Milošević | CC BY-SA 4.0 |
+| Kalta Minor | Bosinus (nemis Vikipediyasi) | CC BY-SA 3.0 |
+| Pahlavon Mahmud | Ramón | CC BY-SA 2.0 |
+| Islom Xo'ja | Jean-Pierre Dalbéra | CC BY 2.0 |
+| Juma masjidi | Bgag | CC0 |
+| Tosh Hovli | Fulvio Spada | CC BY-SA 2.0 |
 
-Xarita: © [OpenStreetMap](https://www.openstreetmap.org/copyright) mualliflari.
+Kafe, mehmonxona va mahsulot suratlari: `data/photos.json`, ilovada ham surat ostida yozilgan.
+
+Virtual sayr suratlarining muallifi, litsenziyasi va manbasi `data/walk.json` da va sayrda har bir surat ostida ko'rsatilgan.
+
+Xarita: © [OpenStreetMap](https://www.openstreetmap.org/copyright) mualliflari, [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://www.openmaptiles.org/).

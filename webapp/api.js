@@ -2,6 +2,18 @@
 export const tg = window.Telegram?.WebApp;
 export const API = (window.TIMESCOPE_API || "").replace(/\/+$/, "");
 
+// Lokal sinov: botdagi havola imzoli kalit olib keladi, u manzil satridan olib tashlanadi
+const url = new URL(location.href);
+let localKey = url.searchParams.get("key");
+try {
+  if (localKey) localStorage.setItem("timescope_key", localKey);
+  else localKey = localStorage.getItem("timescope_key");
+} catch { /* brauzer saqlashni taqiqlagan */ }
+if (url.searchParams.has("key")) {
+  url.searchParams.delete("key");
+  history.replaceState(null, "", url);
+}
+
 export class ApiError extends Error {
   constructor(status, code) { super(code); this.status = status; this.code = code; }
 }
@@ -10,6 +22,7 @@ async function request(method, path, body) {
   const headers = {};
   // Brauzerda (Telegram'siz) initData bo'sh: faqat lokal DEV rejimida ishlaydi
   if (tg?.initData) headers["X-Telegram-Init-Data"] = tg.initData;
+  else if (localKey && !API) headers["X-Local-Key"] = localKey;
   if (body !== undefined) headers["Content-Type"] = "application/json";
   let response;
   try {
