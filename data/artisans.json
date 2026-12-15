@@ -1,0 +1,28 @@
+[
+ {"id":1,"name":"Dilshod usta","icon":"🏺","lat":39.7746,"lon":64.4157,"rating":4.9,"craft":["Kulolchilik","Керамика","Ceramics"],"addr":["Toqi Zargaron, ustaxona","Токи-Заргарон, мастерская","Toki Zargaron, workshop"],
+  "products":[
+   {"id":1,"price":120000,"name":["Qo'lda chizilgan lagan","Расписной ляган","Hand-painted platter"],"desc":["Diametri 30 sm, sirlangan","Диаметр 30 см, глазурь","30 cm, glazed"]},
+   {"id":2,"price":45000,"name":["Piyola (2 dona)","Пиалы (2 шт.)","Tea bowls (set of 2)"],"desc":["Feruza naqshli","С бирюзовым узором","Turquoise pattern"]},
+   {"id":3,"price":180000,"name":["Choynak","Чайник","Teapot"],"desc":["Hajmi 0,8 litr","Объём 0,8 л","0.8 litre"]}]},
+ {"id":2,"name":"Nilufar opa","icon":"🧵","lat":39.774,"lon":64.4182,"rating":4.8,"craft":["Zardo'zlik","Золотое шитьё","Gold embroidery"],"addr":["Toqi Telpakfurushon, ustaxona","Токи-Тельпакфурушон, мастерская","Toki Telpakfurushon, workshop"],
+  "products":[
+   {"id":4,"price":150000,"name":["Zardo'zi do'ppi","Золотошвейная тюбетейка","Gold-embroidered skullcap"],"desc":["Baxmal, qo'l tikuvi","Бархат, ручная вышивка","Velvet, hand-stitched"]},
+   {"id":5,"price":95000,"name":["Zarli hamyon","Кошелёк с вышивкой","Embroidered purse"],"desc":["Kichik esdalik","Небольшой сувенир","A small souvenir"]},
+   {"id":6,"price":650000,"name":["Baxmal nimcha","Бархатный жилет","Velvet waistcoat"],"desc":["M va L o'lchamlar","Размеры M и L","Sizes M and L"]}]},
+ {"id":3,"name":"Jasur misgar","icon":"🔨","lat":39.7736,"lon":64.4175,"rating":4.7,"craft":["Misgarlik","Медная чеканка","Coppersmithing"],"addr":["Hunarmandlar rastasi, ustaxona","Ремесленные ряды, мастерская","Craft arcade, workshop"],
+  "products":[
+   {"id":7,"price":320000,"name":["Mis ko'za","Медный кувшин","Copper jug"],"desc":["O'yma naqshli, 25 sm","С чеканкой, 25 см","Engraved, 25 cm"]},
+   {"id":8,"price":140000,"name":["Mis patnis","Медный поднос","Copper tray"],"desc":["Islimiy naqsh","Растительный орнамент","Floral ornament"]},
+   {"id":9,"price":60000,"name":["Laylak qaychi","Ножницы-аист","Stork scissors"],"desc":["Buxoroning mashhur esdaligi","Знаменитый бухарский сувенир","A classic Bukhara souvenir"]}]},
+ {"id":4,"name":"Malika gilamdo'z","icon":"🧶","lat":39.7757,"lon":64.4173,"rating":4.9,"craft":["Gilamdo'zlik","Ковроткачество","Carpet weaving"],"addr":["Mir Arab yaqinida, ustaxona","У Мири Араб, мастерская","Near Mir-i-Arab, workshop"],
+  "products":[
+   {"id":10,"price":2400000,"name":["Jun gilamcha","Шерстяной коврик","Wool rug"],"desc":["60×90 sm, tabiiy bo'yoq","60×90 см, натуральные красители","60×90 cm, natural dyes"]},
+   {"id":11,"price":210000,"name":["So'zana yostiq jildi","Наволочка сюзане","Suzani cushion cover"],"desc":["40×40 sm, ipak ip","40×40 см, шёлковая нить","40×40 cm, silk thread"]},
+   {"id":12,"price":380000,"name":["Ipak sharf","Шёлковый шарф","Silk scarf"],"desc":["Adras naqshi","Узор адрас","Adras pattern"]}]},
+ {"id":5,"name":"Sardor o'ymakor","icon":"🚪","lat":39.7744,"lon":64.4248,"rating":4.6,"craft":["Yog'och o'ymakorligi","Резьба по дереву","Wood carving"],"addr":["Chor Minor yo'lida, ustaxona","По дороге к Чор-Минору, мастерская","On the way to Chor Minor, workshop"],
+  "products":[
+   {"id":13,"price":170000,"name":["Lavh (kitob tagligi)","Лаух (подставка для книги)","Folding book stand"],"desc":["Yaxlit yong'oq yog'ochidan","Из цельного ореха","Carved from one piece of walnut"]},
+   {"id":14,"price":230000,"name":["O'yma quticha","Резная шкатулка","Carved box"],"desc":["20×12 sm","20×12 см","20×12 cm"]},
+   {"id":15,"price":110000,"name":["Shaxmat donasi","Шахматная фигура","Chess piece"],"desc":["Qo'lda yo'nilgan shoh","Король ручной работы","Hand-carved king"]},
+   {"id":16,"price":85000,"name":["Yog'och qoshiqlar (3 dona)","Деревянные ложки (3 шт.)","Wooden spoons (set of 3)"],"desc":["O'rik yog'ochidan","Из абрикосового дерева","Apricot wood"]}]}
+]

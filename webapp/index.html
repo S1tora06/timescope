@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TimeScope: Buxoro</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="config.js"></script>
+  <script src="vendor/leaflet.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Xarita doim DOM'da turadi, boshqa ekranlar uning ustida ochiladi -->
+  <section id="map-screen">
+    <div id="map"></div>
+    <div id="chips" class="chips" role="toolbar"></div>
+    <button id="locate" class="round-btn" type="button" aria-label="Mening joyim">◎</button>
+    <div id="sheet" class="sheet">
+      <button id="sheet-handle" class="sheet-handle" type="button" aria-label="Ro'yxatni kattalashtirish"></button>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </section>
+
+  <main id="page" class="page" hidden></main>
+
+  <div id="main-btn-wrap" class="main-btn-wrap" hidden><button id="main-btn" class="btn primary" type="button"></button></div>
+  <nav id="nav" class="nav"></nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

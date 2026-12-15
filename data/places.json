@@ -1,0 +1,15 @@
+[
+ {"id":1,"type":"cafe","name":"Tut soyasi choyxonasi","lat":39.77345,"lon":64.41985,"open":"08:00","close":"23:00","price":1,"rating":4.7,"top":1,"addr":["Lyabi Hovuz yonida","Рядом с Ляби-Хаузом","Next to Lyabi Hauz"]},
+ {"id":2,"type":"cafe","name":"Ipak yo'li qahvasi","lat":39.7749,"lon":64.4163,"open":"08:30","close":"22:00","price":2,"rating":4.6,"top":0,"addr":["Toqi Zargaron yaqinida","Недалеко от Токи-Заргарон","Near Toki Zargaron"]},
+ {"id":3,"type":"cafe","name":"Minora Coffee","lat":39.7753,"lon":64.4138,"open":"09:00","close":"23:00","price":2,"rating":4.5,"top":0,"addr":["Poi Kalon maydoni yonida","У площади Пои-Калян","By Poi Kalon square"]},
+ {"id":4,"type":"cafe","name":"Ziravor choy uyi","lat":39.77405,"lon":64.4172,"open":"10:00","close":"20:00","price":2,"rating":4.8,"top":0,"addr":["Hunarmandlar rastasi","Ремесленные ряды","Craft arcade"]},
+ {"id":5,"type":"restaurant","name":"Eski Buxoro oshxonasi","lat":39.7729,"lon":64.4185,"open":"11:00","close":"23:00","price":2,"rating":4.6,"top":1,"addr":["Lyabi Hovuzdan g'arbda","К западу от Ляби-Хауза","West of Lyabi Hauz"]},
+ {"id":6,"type":"restaurant","name":"Buxoro oshi markazi","lat":39.7784,"lon":64.4079,"open":"10:00","close":"16:00","price":1,"rating":4.7,"top":0,"addr":["Ark yaqinida","Недалеко от Арка","Near the Ark"]},
+ {"id":7,"type":"restaurant","name":"Feruza gumbaz","lat":39.7764,"lon":64.4169,"open":"12:00","close":"23:30","price":3,"rating":4.4,"top":0,"addr":["Mir Arab madrasasi ortida","За медресе Мири Араб","Behind the Mir-i-Arab Madrasa"]},
+ {"id":8,"type":"restaurant","name":"To'rt minora milliy taomlari","lat":39.7746,"lon":64.4264,"open":"11:00","close":"22:00","price":2,"rating":4.5,"top":0,"addr":["Chor Minor yo'lida","По дороге к Чор-Минору","On the way to Chor Minor"]},
+ {"id":9,"type":"restaurant","name":"Somoniy bog'i kabobxonasi","lat":39.7761,"lon":64.4021,"open":"10:00","close":"22:00","price":1,"rating":4.3,"top":0,"addr":["Somoniylar bog'i yonida","У парка Саманидов","By Samanid Park"]},
+ {"id":10,"type":"cafe","name":"Karvon novvoyxonasi","lat":39.7721,"lon":64.4216,"open":"07:00","close":"21:00","price":1,"rating":4.6,"top":0,"addr":["Lyabi Hovuzdan janubda","К югу от Ляби-Хауза","South of Lyabi Hauz"]},
+ {"id":11,"type":"hotel","name":"Karvonsaroy Boutique","lat":39.7737,"lon":64.4217,"open":"00:00","close":"24:00","price":3,"rating":4.8,"top":1,"addr":["Lyabi Hovuz yaqinida","Недалеко от Ляби-Хауза","Near Lyabi Hauz"]},
+ {"id":12,"type":"hotel","name":"Ayvon mehmon uyi","lat":39.7752,"lon":64.4252,"open":"00:00","close":"24:00","price":2,"rating":4.6,"top":0,"addr":["Chor Minor mahallasi","Квартал Чор-Минор","Chor Minor quarter"]},
+ {"id":13,"type":"hotel","name":"Registon Inn","lat":39.7788,"lon":64.4094,"open":"00:00","close":"24:00","price":2,"rating":4.4,"top":0,"addr":["Ark qal'asi yonida","Рядом с крепостью Арк","By the Ark Fortress"]}
+]

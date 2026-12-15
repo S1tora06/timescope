@@ -1,0 +1,14 @@
+[
+ {"id":1,"slug":"zindon_sirlari","duration":90,"name":["Zindon sirlari","Тайны Зиндана","Secrets of the Zindon"],
+  "points":[
+   ["somoniylar",["Sayrni bog' ichidagi ming yillik maqbaradan boshlang.","Начните прогулку с тысячелетнего мавзолея в парке.","Start at the thousand-year-old tomb in the park."]],
+   ["chashmai_ayub",["Konus gumbazga e'tibor bering va quduqni ko'ring.","Обратите внимание на конический купол и загляните к колодцу.","Notice the conical dome and look in at the well."]],
+   ["ark",["Darvozaning ikki burji orasidan Registon maydoniga qarang.","Посмотрите на Регистан между двумя башнями ворот.","Look back at the Registan between the two gate towers."]],
+   ["zindon",["Ark ortidagi qamoqxona: ko'p sayyoh bu yergacha kelmaydi.","Тюрьма позади Арка: многие туристы сюда не доходят.","The jail behind the Ark, which most visitors never reach."]]]},
+ {"id":2,"slug":"tort_minora_yoli","duration":100,"name":["To'rt minora yo'li","Путь к четырём минаретам","The Four Minarets Trail"],
+  "points":[
+   ["poi_kalon",["Ertalab maydon hali bo'sh bo'ladi.","Утром площадь ещё пуста.","In the morning the square is still empty."]],
+   ["mir_arab",["Kirish panjarasidan hovliga nazar tashlang.","Загляните во двор через решётку у входа.","Peek into the courtyard through the entrance screen."]],
+   ["lyabi_hovuz",["Tut daraxtlari ostida choy ichib dam oling.","Отдохните за чаем под тутовыми деревьями.","Rest over tea beneath the mulberry trees."]],
+   ["chor_minor",["Mahalla ko'chalari orasidagi yashirin marvarid.","Жемчужина, спрятанная среди жилых улочек.","A gem hidden among residential lanes."]]]}
+]
