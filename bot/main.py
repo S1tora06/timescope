@@ -9,8 +9,9 @@ from logging.handlers import RotatingFileHandler
 
 from aiogram import Bot
 from aiogram.client.default import DefaultBotProperties
-from aiogram.exceptions import TelegramAPIError, TelegramUnauthorizedError
+from aiogram.exceptions import TelegramAPIError, TelegramNotFound, TelegramUnauthorizedError
 from aiogram.types import BotCommand, MenuButtonWebApp, WebAppInfo
+from aiogram.utils.token import TokenValidationError
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler
 from aiohttp import web
 
@@ -68,14 +69,17 @@ async def main():
 
     bot = dp = None
     if config.BOT_TOKEN:
-        bot = Bot(config.BOT_TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
-        dp = build_dispatcher(repo)
+        try:
+            bot = Bot(config.BOT_TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
+            dp = build_dispatcher(repo)
+        except TokenValidationError:
+            log.error("BOT_TOKEN formati noto'g'ri (123456:ABC... bo'lishi kerak): faqat API va Mini App ishlaydi")
     else:
         log.warning("BOT_TOKEN yo'q: faqat API va Mini App ishlaydi")
 
     app = build_app(repo, bot)
     secret = hashlib.sha256(f"webhook:{config.BOT_TOKEN}".encode()).hexdigest()
-    if config.USE_WEBHOOK:
+    if bot and config.USE_WEBHOOK:
         SimpleRequestHandler(dp, bot, secret_token=secret).register(app, path=WEBHOOK_PATH)
 
     runner = web.AppRunner(app)
@@ -97,8 +101,8 @@ async def main():
                 await dp.start_polling(bot)
                 return
         await asyncio.Event().wait()
-    except TelegramUnauthorizedError:
-        log.error("BOT_TOKEN noto'g'ri. @BotFather'dan olingan tokenni .env faylida tekshiring")
+    except (TelegramUnauthorizedError, TelegramNotFound):  # token bekor qilingan yoki bot o'chirilgan
+        log.error("BOT_TOKEN noto'g'ri. @BotFather'dan olingan tokenni .env faylida yoki Render'ning Environment bo'limida tekshiring")
         raise SystemExit(1)
     finally:
         audio_task.cancel()

@@ -1,4 +1,5 @@
 """Sozlamalar: hammasi .env fayldan yoki muhit o'zgaruvchilaridan olinadi."""
+import logging
 import os
 from pathlib import Path
 
@@ -8,12 +9,20 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
 
+def _str(name: str) -> str:
+    """Panelga qo'lda ko'chirilgan qiymat: ortiqcha bo'sh joy, qo'shtirnoq va "NOM=" yozuvi olib tashlanadi."""
+    return os.getenv(name, "").strip().removeprefix(f"{name}=").strip().strip("\"'").strip()
+
+
 def _int(name: str, default: int = 0) -> int:
-    value = os.getenv(name, "").strip()
+    value = _str(name)
+    if value and not value.lstrip("-").isdigit():
+        logging.getLogger("timescope").error("%s raqam bo'lishi kerak, hozircha hisobga olinmadi", name)
+        return default
     return int(value) if value else default
 
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+BOT_TOKEN = _str("BOT_TOKEN")
 ADMIN_ID = _int("ADMIN_ID")
 # Demo: barcha namunaviy hunarmandlar shu akkauntga bog'lanadi (bo'sh bo'lsa xabar adminga boradi)
 DEMO_ARTISAN_TG_ID = _int("DEMO_ARTISAN_TG_ID")
@@ -33,10 +42,10 @@ MEDIA_DIR = ROOT / "media"
 WEBAPP_DIR = ROOT / "webapp"
 
 # AI vision: asosiy Gemini, yengil Gemini, Claude
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_API_KEY = _str("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip() or "gemini-flash-latest"
 GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "").strip() or "gemini-flash-lite-latest"
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "").strip()
+ANTHROPIC_API_KEY = _str("ANTHROPIC_API_KEY")
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "").strip() or "claude-haiku-5-5"
 VISION_TIMEOUT = 25.0     # soniya, barcha modellar uchun birga
 VISION_HEDGE = 1.0        # shuncha vaqtda javob bo'lmasa keyingi model ham parallel so'raladi
