@@ -155,6 +155,9 @@ async def get_monument(request):
 
 
 async def _media(request: web.Request, kind: str) -> web.StreamResponse:
+    # Til havolaning o'zida bo'lishi shart: aks holda brauzer keshdan oldingi tildagi faylni qo'yadi
+    if request.query.get("lang") in config.LANGS:
+        request["lang"] = request.query["lang"]
     m = await _get_monument(request)
     if not access.can_open(m, await _active_pass(request, m["city"])):
         raise web.HTTPForbidden(reason="pass_required")

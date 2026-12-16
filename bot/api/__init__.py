@@ -62,6 +62,8 @@ async def api_middleware(request: web.Request, handler):
                 response = await handler(request)
         else:
             response = await handler(request)
+            if request.path.startswith("/app/"):  # yangilangan sahifa telefonda darhol ko'rinsin
+                response.headers["Cache-Control"] = "no-cache"
     except web.HTTPException as e:
         if not request.path.startswith("/api/"):
             raise

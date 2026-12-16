@@ -414,7 +414,7 @@ async function loadMedia(button, kind) {
   button.disabled = true;
   button.textContent = t("loading_audio");
   try {
-    const url = await api.blobUrl(`/api/monuments/${button.dataset.id}/${kind}`);
+    const url = await api.blobUrl(`/api/monuments/${button.dataset.id}/${kind}?lang=${lang}`);
     if (token !== renderToken) { URL.revokeObjectURL(url); return; }
     blobs.push(url);
     const player = document.createElement(kind);

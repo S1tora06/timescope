@@ -183,3 +183,13 @@ async def test_sample_photos(api):
             assert x["photo_url"], x["name"]
             assert (await api.call("GET", x["photo_url"], headers={}))[0] == 200
             assert x["photo_credit"]["author"] and x["photo_credit"]["license"] and x["photo_credit"]["source"]
+
+
+async def test_media_follows_link_language(api):
+    """Til almashganda keshdagi eski tildagi audio yoki video chiqmasin: har tilning havolasi alohida."""
+    for kind, ext in (("audio", "mp3"), ("video", "mp4")):
+        for lang in config.LANGS:
+            status, body = await api.call("GET", f"/api/monuments/1/{kind}?lang={lang}")
+            assert status == 200
+            assert body == (config.MEDIA_DIR / kind / f"ark_{lang}.{ext}").read_bytes()
+    assert (await api.call("GET", "/api/monuments/8/audio?lang=ru"))[0] == 403  # til yopiq kontentni ochmaydi
